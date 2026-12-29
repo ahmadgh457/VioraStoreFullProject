@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Viora</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+
+    <style>
+
+        body {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(201, 163, 78, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 50%, rgba(201, 163, 78, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .auth-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3),
+                        0 10px 30px rgba(0, 0, 0, 0.2),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(201, 163, 78, 0.2);
+            padding: 3rem;
+            animation: slideInUp 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #C9A34E, #D4AF37, #C9A34E);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .auth-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 0.5rem;
+            font-size: 2.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .auth-header p {
+            color: #6c757d;
+            font-weight: 300;
+            font-size: 1rem;
+            margin-bottom: 0;
+        }
+
+        .auth-header .fa-user-shield {
+            color: #C9A34E;
+            margin-bottom: 1.5rem !important;
+            filter: drop-shadow(0 4px 8px rgba(201, 163, 78, 0.3));
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: #495057;
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        .input-group {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .input-group:hover {
+            box-shadow: 0 6px 20px rgba(201, 163, 78, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .input-group-text {
+            background: linear-gradient(145deg, #f8f9fa 0%, #e9ecef 100%);
+            border: none;
+            color: #C9A34E;
+            font-weight: 500;
+            width: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .form-control {
+            border: none;
+            padding: 1rem 1.25rem;
+            font-size: 0.95rem;
+            background: #ffffff;
+            transition: all 0.3s ease;
+            letter-spacing: 0.3px;
+        }
+
+        .form-control:focus {
+            box-shadow: none;
+            background: #ffffff;
+            outline: 2px solid rgba(201, 163, 78, 0.3);
+        }
+
+        .form-control::placeholder {
+            color: #adb5bd;
+            font-style: italic;
+        }
+
+        #togglePassword {
+            background: linear-gradient(145deg, #f8f9fa 0%, #e9ecef 100%);
+            border: none;
+            color: #6c757d;
+            width: 50px;
+            transition: all 0.3s ease;
+        }
+
+        #togglePassword:hover {
+            background: linear-gradient(145deg, #C9A34E 0%, #D4AF37 100%);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .form-check {
+            padding-left: 0;
+        }
+
+        .form-check-input {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #dee2e6;
+            border-radius: 4px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-right: 0.75rem;
+        }
+
+        .form-check-input:checked {
+            background: linear-gradient(145deg, #C9A34E 0%, #D4AF37 100%);
+            border-color: #C9A34E;
+            box-shadow: 0 0 0 3px rgba(201, 163, 78, 0.2);
+        }
+
+        .form-check-label {
+            cursor: pointer;
+            color: #495057;
+            font-weight: 400;
+            user-select: none;
+            transition: color 0.3s ease;
+        }
+
+        .form-check-label:hover {
+            color: #C9A34E;
+        }
+
+        .btn-dark {
+            background: linear-gradient(145deg, #1a1a1a 0%, #2d2d2d 100%);
+            border: none;
+            border-radius: 12px;
+            padding: 1rem 2rem;
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-dark::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(201, 163, 78, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .btn-dark:hover {
+            background: linear-gradient(145deg, #C9A34E 0%, #D4AF37 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(201, 163, 78, 0.3);
+        }
+
+        .btn-dark:hover::before {
+            left: 100%;
+        }
+
+        .btn-dark:active {
+            transform: translateY(0);
+        }
+
+        .alert-info {
+            background: linear-gradient(145deg, #e3f2fd 0%, #bbdefb 100%);
+            border: 1px solid rgba(201, 163, 78, 0.3);
+            border-radius: 12px;
+            padding: 1.25rem;
+            font-size: 0.9rem;
+        }
+
+        .alert-info strong {
+            color: #C9A34E;
+        }
+
+        .text-decoration-none {
+            color: #6c757d;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        .text-decoration-none:hover {
+            color: #C9A34E;
+            background: rgba(201, 163, 78, 0.1);
+            transform: translateX(-5px);
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(201, 163, 78, 0.3), transparent);
+            margin: 2rem 0;
+        }
+
+        .btn-loading {
+            position: relative;
+            color: transparent !important;
+        }
+
+        .btn-loading::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            top: 50%;
+            left: 50%;
+            margin-left: -10px;
+            margin-top: -10px;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spinner 0.8s linear infinite;
+        }
+
+        @keyframes spinner {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .auth-card {
+                padding: 2rem;
+                margin: 1rem;
+            }
+
+            .auth-header h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-dark">
+
+    <section class="min-vh-100 d-flex align-items-center">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-4">
+                    <div class="auth-card bg-white">
+                        <div class="auth-header">
+                            <i class="fas fa-user-shield fa-3x text-warning mb-3"></i>
+                            <h2>Admin Login</h2>
+                            <p class="text-muted">Access the admin dashboard</p>
+                        </div>
+
+                        <form id="adminLoginForm">
+                            <div class="mb-3">
+                                <label class="form-label">Admin Email</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="fas fa-envelope"></i>
+                                    </span>
+                                    <input type="email" class="form-control" id="email" name="email" placeholder="admin@viora.ps" required>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Password</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="fas fa-lock"></i>
+                                    </span>
+                                    <input type="password" class="form-control" id="password" name="password" placeholder="Enter admin password" required>
+                                    <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="rememberMe">
+                                <label class="form-check-label" for="rememberMe">
+                                    Remember me
+                                </label>
+                            </div>
+
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-dark btn-lg">
+                                    <i class="fas fa-gem text-warning me-2"></i>
+                                    Viora
+                                    Login to Admin
+                                </button>
+                            </div>
+                        </form>
+
+                        <div class="text-center mt-4">
+                            <h5 class="mb-3">Viora</h5>
+                            <p class="mb-0"><a href="index.html" class="text-decoration-none">
+                                <i class="fas fa-arrow-left me-1"></i>Back to Store
+                            </a></p>
+                        </div>
+
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="assets/js/admin.js?v=6"></script>
+    <script>
+
+    document.addEventListener('DOMContentLoaded', function () {
+
+        fetch('api/admin/session.php').then(r => r.json()).then(data => {
+            if (data.active) {
+                localStorage.setItem('viora_admin_ui', 'active');
+                location.replace('admin-dashboard.html');
+            }
+        });
+
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput  = document.getElementById('password');
+        if (togglePassword && passwordInput) {
+            togglePassword.addEventListener('click', function () {
+                const isHidden = passwordInput.type === 'password';
+                passwordInput.type = isHidden ? 'text' : 'password';
+                const icon = this.querySelector('i');
+                icon.classList.toggle('fa-eye');
+                icon.classList.toggle('fa-eye-slash');
+            });
+        }
+
+        document.querySelectorAll('.form-control').forEach(input => {
+            input.addEventListener('focus', function () {
+                this.parentElement.style.transform  = 'translateY(-2px)';
+                this.parentElement.style.boxShadow  = '0 8px 25px rgba(201,163,78,0.2)';
+            });
+            input.addEventListener('blur', function () {
+                this.parentElement.style.transform  = 'translateY(0)';
+                this.parentElement.style.boxShadow  = '0 4px 15px rgba(0,0,0,0.08)';
+            });
+            input.addEventListener('input', function () {
+                this.style.borderColor = this.value.length ? '#C9A34E' : '';
+            });
+        });
+
+        const loginForm   = document.getElementById('adminLoginForm');
+        const loginButton = loginForm?.querySelector('button[type="submit"]');
+
+        if (!loginForm || !loginButton) return;
+
+        loginForm.addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            loginButton.classList.add('btn-loading');
+            loginButton.disabled = true;
+            document.querySelector('.alert-danger')?.remove();
+
+            const email    = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+
+            try {
+                const resp = await fetch('api/admin/login.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'same-origin',
+                    body: JSON.stringify({ email, password }),
+                });
+                const data = await resp.json();
+                console.log('[Viora Admin] login response:', data);
+
+                if (data.success) {
+
+                    localStorage.setItem('viora_admin_ui', 'active');
+                    window.location.href = 'admin-dashboard.html';
+                } else {
+                    loginButton.classList.remove('btn-loading');
+                    loginButton.disabled = false;
+                    showError(data.message || 'Invalid email or password.');
+                }
+            } catch (err) {
+                console.error('[Viora Admin] login fetch error:', err);
+                loginButton.classList.remove('btn-loading');
+                loginButton.disabled = false;
+                showError('Could not connect to server — make sure XAMPP is running.');
+            }
+        });
+
+        function showError(msg) {
+            const el = document.createElement('div');
+            el.className = 'alert alert-danger mt-3';
+            el.innerHTML = `<i class="fas fa-exclamation-triangle me-2"></i>${msg}`;
+            loginForm.appendChild(el);
+            setTimeout(() => el.remove(), 5000);
+        }
+    });
+    </script>
+</body>
+</html>

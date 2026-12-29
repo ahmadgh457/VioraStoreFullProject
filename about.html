@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Viora</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+    <style>
+        .stat-card {
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            padding: 2rem 1rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+            transform: translateY(0);
+            opacity: 1;
+            text-align: center;
+        }
+
+        .stat-card.animate-in {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ffc107;
+            text-shadow: none;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card i {
+            color: #ffc107;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .stat-card p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            margin: 0;
+            font-weight: 400;
+        }
+
+        @media (max-width: 768px) {
+            .stat-card {
+                padding: 1.5rem;
+                margin-bottom: 1rem;
+            }
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-dark" href="index.html">
+                <i class="fas fa-gem text-warning me-2"></i>Viora
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link position-relative" href="wishlist.html">
+                            <i class="fas fa-heart"></i>
+                            <span class="wishlist-count position-absolute top-0 start-100 translate-middle badge rounded-circle bg-danger" id="wishlistCount">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link position-relative" href="cart.html">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count position-absolute top-0 start-100 translate-middle badge rounded-circle bg-danger" id="cartCount">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link login-link" href="login.html">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="admin-login.html">Admin</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">About Viora</h1>
+                    <p class="lead mb-4">Discover the story behind our luxury fashion accessories brand</p>
+                </div>
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&h=400&fit=crop" alt="Luxury Store" class="img-fluid rounded-4 shadow">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="display-5 fw-bold mb-4">Our Story</h2>
+                    <p class="lead mb-4">
+                        Founded in 2010, Viora began as a small boutique with a big vision: to bring luxury fashion accessories to discerning customers who appreciate quality, craftsmanship, and timeless style.
+                    </p>
+                    <p class="mb-4">
+                        What started as a curated collection of handpicked pieces has grown into a premier destination for luxury fashion accessories. Our journey has been guided by a simple philosophy: every accessory should be a work of art that tells a story.
+                    </p>
+                    <p class="mb-4">
+                        Today, Viora stands as a testament to the power of passion and perseverance. We work with the world's finest artisans and designers to bring you pieces that are not just accessories, but investments in your personal style.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="text-center">
+                        <i class="fas fa-bullseye fa-4x text-warning mb-3"></i>
+                        <h3 class="fw-bold mb-3">Our Mission</h3>
+                        <p class="text-muted">
+                            To provide exceptional luxury fashion accessories that combine timeless elegance with contemporary design, empowering our customers to express their unique style with confidence and sophistication.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="text-center">
+                        <i class="fas fa-eye fa-4x text-warning mb-3"></i>
+                        <h3 class="fw-bold mb-3">Our Vision</h3>
+                        <p class="text-muted">
+                            To become the world's most trusted destination for luxury fashion accessories, setting the standard for quality, customer service, and sustainable luxury in the fashion industry.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold">Our Values</h2>
+                <p class="text-muted">The principles that guide everything we do</p>
+            </div>
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <div class="text-center">
+                        <div class="value-icon mb-3">
+                            <i class="fas fa-gem fa-3x text-warning"></i>
+                        </div>
+                        <h5>Quality</h5>
+                        <p class="text-muted">We never compromise on quality, ensuring every piece meets our exacting standards</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="text-center">
+                        <div class="value-icon mb-3">
+                            <i class="fas fa-hand-holding-heart fa-3x text-warning"></i>
+                        </div>
+                        <h5>Craftsmanship</h5>
+                        <p class="text-muted">We celebrate the artistry and skill of traditional craftsmanship in every piece</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="text-center">
+                        <div class="value-icon mb-3">
+                            <i class="fas fa-leaf fa-3x text-warning"></i>
+                        </div>
+                        <h5>Sustainability</h5>
+                        <p class="text-muted">We are committed to sustainable practices and ethical sourcing</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="text-center">
+                        <div class="value-icon mb-3">
+                            <i class="fas fa-users fa-3x text-warning"></i>
+                        </div>
+                        <h5>Customer Focus</h5>
+                        <p class="text-muted">Our customers are at the heart of everything we do</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold">Why Choose Viora?</h2>
+                <p class="text-muted">What sets us apart from the rest</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="d-flex">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-check-circle fa-2x text-success me-3"></i>
+                        </div>
+                        <div>
+                            <h5>Curated Collection</h5>
+                            <p class="text-muted">Every piece in our collection is carefully selected for its quality, design, and timeless appeal</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="d-flex">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-check-circle fa-2x text-success me-3"></i>
+                        </div>
+                        <div>
+                            <h5>Expert Authentication</h5>
+                            <p class="text-muted">All our products are authenticated by experts to ensure authenticity</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="d-flex">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-check-circle fa-2x text-success me-3"></i>
+                        </div>
+                        <div>
+                            <h5>Personalized Service</h5>
+                            <p class="text-muted">Our dedicated team provides personalized styling advice and customer service</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="d-flex">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-check-circle fa-2x text-success me-3"></i>
+                        </div>
+                        <div>
+                            <h5>Global Shipping</h5>
+                            <p class="text-muted">We ship worldwide with secure packaging and insurance</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold">Meet Our Team</h2>
+                <p class="text-muted">The passionate people behind Viora</p>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="text-center">
+                        <img src="assets/images/ahmad.jpeg" alt="Team Member" class="rounded-circle mb-3" width="150" height="150">
+                        <h5>Ahmad Abu Ghdaib</h5>
+                        <p class="text-muted">Founder & CEO</p>
+                        <p class="small">With over 15 years in luxury fashion, Ahmad brings vision and leadership to Viora</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="text-center">
+                        <img src="assets/images/majeed.jpg" alt="Team Member" class="rounded-circle mb-3" width="150" height="150">
+                        <h5>Majeed Suradi</h5>
+                        <p class="text-muted">Creative Director</p>
+                        <p class="small">Majeed's keen eye for design ensures our collection stays ahead of trends</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-dark text-white" id="statsSection">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-3 mb-4">
+                    <div class="stat-card">
+                        <i class="fas fa-users fa-3x text-warning mb-3"></i>
+                        <h2 class="display-4 fw-bold stat-number" data-target="50000">50,000+</h2>
+                        <p>Happy Customers</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="stat-card">
+                        <i class="fas fa-box fa-3x text-warning mb-3"></i>
+                        <h2 class="display-4 fw-bold stat-number" data-target="1000">1,000+</h2>
+                        <p>Luxury Products</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="stat-card">
+                        <i class="fas fa-gem fa-3x text-warning mb-3"></i>
+                        <h2 class="display-4 fw-bold stat-number" data-target="50">50+</h2>
+                        <p>Designer Brands</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="stat-card">
+                        <i class="fas fa-calendar fa-3x text-warning mb-3"></i>
+                        <h2 class="display-4 fw-bold stat-number" data-target="14">14+</h2>
+                        <p>Years of Excellence</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="display-5 fw-bold mb-4">Experience Luxury Redefined</h2>
+                    <p class="lead mb-4">Join thousands of satisfied customers who have discovered the perfect blend of style, quality, and sophistication at Viora.</p>
+                    <div class="d-flex gap-3 justify-content-center">
+                        <a href="products.html" class="btn btn-dark btn-lg">Shop Now</a>
+                        <a href="contact.html" class="btn btn-outline-dark btn-lg">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5 class="mb-3">Viora</h5>
+                    <p>Your premier destination for luxury fashion accessories.</p>
+                    <div class="d-flex gap-3">
+                        <a href="https://www.facebook.com/profile.php?id=61589775606594" target="_blank" rel="noopener noreferrer" class="text-white"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="https://www.instagram.com/viorastore45/" target="_blank" rel="noopener noreferrer" class="text-white"><i class="fab fa-instagram fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <h6 class="mb-3">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white text-decoration-none">Home</a></li>
+                        <li><a href="products.html" class="text-white text-decoration-none">Products</a></li>
+                        <li><a href="about.html" class="text-white text-decoration-none">About</a></li>
+                        <li><a href="contact.html" class="text-white text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="mb-3">Categories</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="products.html?category=bags" class="text-white text-decoration-none">Bags</a></li>
+                        <li><a href="products.html?category=watches" class="text-white text-decoration-none">Watches</a></li>
+                        <li><a href="products.html?category=wallets" class="text-white text-decoration-none">Wallets</a></li>
+                        <li><a href="products.html?category=sunglasses" class="text-white text-decoration-none">Sunglasses</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="mb-3">Contact Info</h6>
+                    <p><i class="fas fa-phone me-2"></i> +970 59 123 4567</p>
+                    <p><i class="fas fa-envelope me-2"></i> info@viora.ps</p>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> Rafidia, Nablus, Palestine</p>
+                </div>
+            </div>
+            <hr class="my-4 bg-white">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2026 Viora. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="assets/js/products.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

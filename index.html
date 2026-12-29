@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viora - Luxury Fashion Accessories</title>
+    <meta name="description" content="Discover premium luxury fashion accessories at Viora. Shop our curated collection of designer bags, watches, wallets, and sunglasses.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-gem"></i>
+                <span>Viora</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link position-relative" href="wishlist.html">
+                            <i class="fas fa-heart"></i>
+                            <span class="wishlist-count position-absolute top-0 start-100 translate-middle badge rounded-circle bg-danger" id="wishlistCount">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link position-relative" href="cart.html">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count position-absolute top-0 start-100 translate-middle badge rounded-circle bg-danger" id="cartCount">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link login-link" href="login.html">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="admin-login.html">Admin</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section position-relative overflow-hidden">
+        <video class="hero-video position-absolute top-0 start-0 w-100 h-100"
+               autoplay muted loop playsinline>
+            <source src="assets/videos/nice.mp4" type="video/mp4">
+            <div class="hero-fallback"></div>
+        </video>
+
+        <div class="hero-overlay position-absolute top-0 start-0 w-100 h-100"></div>
+
+        <div class="container position-relative z-index-1">
+            <div class="row align-items-center justify-content-center min-vh-100">
+                <div class="col-lg-8 col-md-10">
+                    <div class="hero-content text-center">
+                        <h1 class="display-3 fw-bold mb-4 fade-in-up">
+                            Discover <span class="text-gold">Luxury</span> Redefined
+                        </h1>
+                        <p class="lead mb-4 fade-in-up" style="animation-delay: 0.2s;">
+                            Experience the epitome of elegance with our curated collection of premium luxury accessories. From designer bags to exquisite timepieces, each piece tells a story of sophistication.
+                        </p>
+                        <div class="d-flex gap-3 justify-content-center fade-in-up" style="animation-delay: 0.4s;">
+                            <a href="products.html" class="btn btn-outline-light btn-lg">
+                                <i class="fas fa-shopping-bag me-2"></i>Shop Now
+                            </a>
+                            <a href="#featured" class="btn btn-outline-light btn-lg">
+                                <i class="fas fa-play-circle me-2"></i>Explore
+                            </a>
+                        </div>
+
+                        <div class="row mt-5 fade-in-up" style="animation-delay: 0.6s;">
+                            <div class="col-4">
+                                <div class="text-center">
+                                    <h3 class="text-gold fw-bold">500+</h3>
+                                    <p class="small text-muted">Premium Items</p>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="text-center">
+                                    <h3 class="text-gold fw-bold">50+</h3>
+                                    <p class="small text-muted">Luxury Brands</p>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="text-center">
+                                    <h3 class="text-gold fw-bold">100%</h3>
+                                    <p class="small text-muted">Authentic Items</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5" id="featured">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">Featured Brands</h2>
+                <p class="text-muted">Discover the world's most prestigious luxury brands</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-3 col-6">
+                    <div class="brand-card">
+                        <i class="fas fa-crown"></i>
+                        <h5>Royal Luxe</h5>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="brand-card">
+                        <i class="fas fa-gem"></i>
+                        <h5>Diamond Elite</h5>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="brand-card">
+                        <i class="fas fa-star"></i>
+                        <h5>Premium Love</h5>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="brand-card">
+                        <i class="fas fa-award"></i>
+                        <h5>Stellar Style</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">Featured Products</h2>
+                <p class="text-muted">Handpicked pieces from our exclusive collection</p>
+            </div>
+            <div class="row g-4" id="featuredProducts">
+
+            </div>
+            <div class="text-center mt-5">
+                <a href="products.html" class="btn btn-outline-dark btn-lg">
+                    <i class="fas fa-th me-2"></i>View All Products
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">Shop by Category</h2>
+                <p class="text-muted">Explore our carefully curated categories</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <a href="products.html?category=bags" class="category-card">
+                        <div class="card">
+                            <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=300&fit=crop" class="card-img-top" alt="Bags">
+                            <div class="card-img-overlay d-flex align-items-end">
+                                <div class="text-white">
+                                    <h4 class="fw-bold">Luxury Bags</h4>
+                                    <p>Timeless elegance in every stitch</p>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <a href="products.html?category=watches" class="category-card">
+                        <div class="card">
+                            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=300&fit=crop" class="card-img-top" alt="Watches">
+                            <div class="card-img-overlay d-flex align-items-end">
+                                <div class="text-white">
+                                    <h4 class="fw-bold">Designer Watches</h4>
+                                    <p>Precision meets perfection</p>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <a href="products.html?category=wallets" class="category-card">
+                        <div class="card">
+                            <img src="assets/images/card.jpg" class="card-img-top" alt="Wallets">
+                            <div class="card-img-overlay d-flex align-items-end">
+                                <div class="text-white">
+                                    <h4 class="fw-bold">Premium Wallets</h4>
+                                    <p>Crafted for the modern gentleman</p>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <a href="products.html?category=sunglasses" class="category-card">
+                        <div class="card">
+                            <img src="assets/images/sunglass.webp" class="card-img-top" alt="Sunglasses">
+                            <div class="card-img-overlay d-flex align-items-end">
+                                <div class="text-white">
+                                    <h4 class="fw-bold">Sunglasses</h4>
+                                    <p>Style meets sun protection</p>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="offer-content">
+                        <div class="badge bg-gold text-white mb-3">LIMITED TIME OFFER</div>
+                        <h2 class="display-5 fw-bold mb-4">Summer Sale - Up to 40% Off</h2>
+                        <p class="lead mb-4">Don't miss our exclusive summer collection. Get up to 40% off on selected items. Limited stock available!</p>
+                        <ul class="list-unstyled mb-4">
+                            <li class="mb-2"><i class="fas fa-gem text-warning me-2"></i>Viora free shipping on orders over $100</li>
+                            <li class="mb-2"><i class="fas fa-check text-gold me-2"></i>30-day return policy</li>
+                            <li class="mb-2"><i class="fas fa-check text-gold me-2"></i>100% authentic products</li>
+                        </ul>
+                        <a href="products.html?sale=true" class="btn btn-dark btn-lg">
+                            <i class="fas fa-tag me-2"></i>Shop Sale Items
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="offer-image">
+                        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&h=400&fit=crop" alt="Summer Sale" class="img-fluid rounded-4 shadow-lg">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5 class="mb-3">Viora</h5>
+                    <p class="mb-4">Your premier destination for luxury fashion accessories. Discover timeless elegance and modern sophistication in every piece.</p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/profile.php?id=61589775606594" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/viorastore45/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h6 class="mb-3">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html">Home</a></li>
+                        <li class="mb-2"><a href="products.html">Products</a></li>
+                        <li class="mb-2"><a href="about.html">About Us</a></li>
+                        <li class="mb-2"><a href="contact.html">Contact</a></li>
+                                            </ul>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-4">
+                    <h6 class="mb-3">Categories</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="products.html?category=bags">Luxury Bags</a></li>
+                        <li class="mb-2"><a href="products.html?category=watches">Designer Watches</a></li>
+                        <li class="mb-2"><a href="products.html?category=wallets">Premium Wallets</a></li>
+                        <li class="mb-2"><a href="products.html?category=sunglasses">Sunglasses</a></li>
+                                            </ul>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-4">
+                    <h6 class="mb-3">Contact Info</h6>
+                    <p><i class="fas fa-phone me-2"></i> +970 59 123 4567</p>
+                    <p><i class="fas fa-envelope me-2"></i> info@viora.ps</p>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> Rafidia, Nablus, Palestine</p>
+                </div>
+            </div>
+            <div class="row mt-4 pt-4 border-top border-secondary">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2026 Viora. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="privacy-policy.html" class="me-3">Privacy Policy</a>
+                    <a href="terms-of-service.html" class="me-3">Terms of Service</a>
+                    <a href="cookie-policy.html" class="me-3">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="assets/js/products.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+
+        document.addEventListener('DOMContentLoaded', function() {
+
+            loadFeaturedProducts();
+
+        });
+
+        function loadFeaturedProducts() {
+            const container = document.getElementById('featuredProducts');
+            if (!container) return;
+
+            const featuredProducts = productManager.getFeaturedProducts().slice(0, 8);
+            const html = featuredProducts.map(product => productDisplay.generateProductCard(product)).join('');
+            container.innerHTML = html;
+        }
+    </script>
+</body>
+</html>

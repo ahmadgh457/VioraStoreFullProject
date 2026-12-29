@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Viora</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-dark" href="index.html">
+                <i class="fas fa-gem text-warning me-2"></i>Viora
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link position-relative" href="wishlist.html">
+                            <i class="fas fa-heart"></i>
+                            <span class="wishlist-count position-absolute top-0 start-100 translate-middle badge rounded-circle bg-danger" id="wishlistCount">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link position-relative" href="cart.html">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count position-absolute top-0 start-100 translate-middle badge rounded-circle bg-danger" id="cartCount">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link login-link" href="login.html">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="admin-login.html">Admin</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="checkout-steps">
+                <div class="step active">
+                    <div class="d-flex flex-column align-items-center">
+                        <i class="fas fa-shopping-cart fa-2x mb-2"></i>
+                        <span>Cart</span>
+                    </div>
+                </div>
+                <div class="step active">
+                    <div class="d-flex flex-column align-items-center">
+                        <i class="fas fa-user fa-2x mb-2"></i>
+                        <span>Information</span>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="d-flex flex-column align-items-center">
+                        <i class="fas fa-credit-card fa-2x mb-2"></i>
+                        <span>Payment</span>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="d-flex flex-column align-items-center">
+                        <i class="fas fa-check fa-2x mb-2"></i>
+                        <span>Complete</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5" id="checkoutContent">
+        <div class="container">
+            <div class="row">
+
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="mb-4">Billing Information</h4>
+                            <form id="checkoutForm">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Full Name *</label>
+                                        <input type="text" class="form-control" id="fullName" name="fullName" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Email *</label>
+                                        <input type="email" class="form-control" id="email" name="email" required>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Phone *</label>
+                                        <input type="tel" class="form-control" id="phone" name="phone" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">City *</label>
+                                        <input type="text" class="form-control" id="city" name="city" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Address *</label>
+                                    <textarea class="form-control" id="address" name="address" rows="3" required></textarea>
+                                </div>
+
+                                <hr class="my-4">
+
+                                <h4 class="mb-4">Payment Method</h4>
+                                <div class="payment-methods">
+                                    <div class="payment-method selected" data-method="credit-card">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="paymentMethod" id="creditCard" value="credit-card" checked>
+                                            <label class="form-check-label" for="creditCard">
+                                                <i class="fas fa-credit-card me-2"></i>
+                                                Credit/Debit Card
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="payment-method" data-method="paypal">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="paymentMethod" id="paypal" value="paypal">
+                                            <label class="form-check-label" for="paypal">
+                                                <i class="fab fa-paypal me-2"></i>
+                                                PayPal
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="payment-method" data-method="cash-on-delivery">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="paymentMethod" id="cashOnDelivery" value="cash-on-delivery">
+                                            <label class="form-check-label" for="cashOnDelivery">
+                                                <i class="fas fa-money-bill-wave me-2"></i>
+                                                Cash on Delivery
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <hr class="my-4">
+
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input" type="checkbox" id="terms" required>
+                                    <label class="form-check-label" for="terms">
+                                        I agree to the <a href="#" class="text-decoration-none">Terms and Conditions</a>
+                                    </label>
+                                </div>
+
+                                <button type="submit" class="btn btn-dark btn-lg">
+                                    <i class="fas fa-arrow-right me-2"></i>
+                                    Continue to Payment
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="mb-4">Order Summary</h4>
+                            <div id="orderSummary">
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5" id="paymentSection" style="display:none;">
+        <div class="container">
+            <div class="row">
+
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="mb-4">Payment</h4>
+
+                            <div class="alert alert-info d-flex align-items-start mb-4" role="alert">
+                                <i class="fas fa-info-circle me-2 mt-1 flex-shrink-0"></i>
+                                <div>
+                                    <strong>Demo Mode</strong> — This is a university project.
+                                    No real payment will be processed.
+                                    Card data is validated for format only and
+                                    <strong>never stored</strong>.
+                                </div>
+                            </div>
+
+                            <form id="paymentForm" novalidate>
+
+                                <div id="cardFields">
+                                    <div class="mb-3">
+                                        <label class="form-label">Cardholder Name <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="cardName"
+                                               placeholder="Name exactly as shown on card"
+                                               autocomplete="cc-name">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Card Number <span class="text-danger">*</span></label>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control" id="cardNumber"
+                                                   placeholder="1234 5678 9012 3456"
+                                                   maxlength="19" inputmode="numeric"
+                                                   autocomplete="cc-number">
+                                            <span class="input-group-text bg-white">
+                                                <i class="fas fa-credit-card text-muted"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Expiry Date <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" id="cardExpiry"
+                                                   placeholder="MM/YY" maxlength="5"
+                                                   inputmode="numeric" autocomplete="cc-exp">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">CVV <span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <input type="password" class="form-control" id="cardCvv"
+                                                       placeholder="•••" maxlength="4"
+                                                       inputmode="numeric" autocomplete="cc-csc">
+                                                <span class="input-group-text bg-white"
+                                                      title="3 or 4 digit security code on the back of your card"
+                                                      style="cursor:help;">
+                                                    <i class="fas fa-question-circle text-muted"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="nonCardConfirm" class="alert alert-secondary"
+                                     style="display:none;" role="alert">
+                                    <i class="fas fa-check-circle me-2"></i>
+                                    <span id="nonCardMessage"></span>
+                                </div>
+
+                                <div id="paymentError" class="alert alert-danger"
+                                     style="display:none;" role="alert"></div>
+
+                                <div class="d-flex gap-3 mt-4">
+                                    <button type="button" class="btn btn-outline-dark" id="backToInfoBtn">
+                                        <i class="fas fa-arrow-left me-2"></i>Back
+                                    </button>
+                                    <button type="submit" class="btn btn-dark btn-lg flex-grow-1" id="placeOrderBtn">
+                                        <i class="fas fa-lock me-2"></i>Place Order
+                                    </button>
+                                </div>
+
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h6 class="text-muted mb-3">
+                                <i class="fas fa-user me-2"></i>Billing Information
+                            </h6>
+                            <div id="billingReview" class="small text-break"></div>
+                            <button type="button" class="btn btn-link btn-sm p-0 mt-2 text-decoration-none"
+                                    id="editBillingBtn">
+                                <i class="fas fa-pencil-alt me-1"></i>Edit
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="mb-4">Order Summary</h4>
+                            <div id="orderSummaryPayment"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5" id="orderSuccess" style="display: none;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="text-center">
+                        <div class="mb-4">
+                            <i class="fas fa-check-circle fa-5x text-success"></i>
+                        </div>
+                        <h2 class="display-5 fw-bold mb-3">Order Placed Successfully!</h2>
+                        <p class="lead mb-4">Thank you for your order. Your order number is:</p>
+                        <div class="alert alert-success">
+                            <h3 id="orderNumber" class="mb-0"></h3>
+                        </div>
+                        <p class="text-muted mb-4">Thank you for your order. Your order has been placed successfully.</p>
+                        <div class="d-flex gap-3 justify-content-center">
+                            <a href="index.html" class="btn btn-dark">Continue Shopping</a>
+                            <a href="orders.html" class="btn btn-outline-dark">View Orders</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5 class="mb-3">Viora</h5>
+                    <p>Your premier destination for luxury fashion accessories.</p>
+                    <div class="d-flex gap-3">
+                        <a href="https://www.facebook.com/profile.php?id=61589775606594" target="_blank" rel="noopener noreferrer" class="text-white"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="https://www.instagram.com/viorastore45/" target="_blank" rel="noopener noreferrer" class="text-white"><i class="fab fa-instagram fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <h6 class="mb-3">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white text-decoration-none">Home</a></li>
+                        <li><a href="products.html" class="text-white text-decoration-none">Products</a></li>
+                        <li><a href="about.html" class="text-white text-decoration-none">About</a></li>
+                        <li><a href="contact.html" class="text-white text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="mb-3">Categories</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="products.html?category=bags" class="text-white text-decoration-none">Bags</a></li>
+                        <li><a href="products.html?category=watches" class="text-white text-decoration-none">Watches</a></li>
+                        <li><a href="products.html?category=wallets" class="text-white text-decoration-none">Wallets</a></li>
+                        <li><a href="products.html?category=sunglasses" class="text-white text-decoration-none">Sunglasses</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="mb-3">Contact Info</h6>
+                    <p><i class="fas fa-phone me-2"></i> +970 59 123 4567</p>
+                    <p><i class="fas fa-envelope me-2"></i> info@viora.ps</p>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> Rafidia, Nablus, Palestine</p>
+                </div>
+            </div>
+            <hr class="my-4 bg-white">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2026 Viora. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="assets/js/products.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+
+    let billingData = null;
+
+    function setStep(step) {
+        const idx = { info: 1, payment: 2, complete: 3 }[step] ?? 1;
+        document.querySelectorAll('.checkout-steps .step').forEach((el, i) => {
+            el.classList.toggle('active', i <= idx);
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', async function () {
+
+        if (typeof authManager === 'undefined' || !authManager.isLoggedIn()) {
+            cartManager.showToast('Please log in to checkout.', 'warning');
+            setTimeout(() => { window.location.href = 'login.html'; }, 1500);
+            return;
+        }
+
+        await cartManager.init();
+
+        if (cartManager.cart.length === 0) {
+            document.getElementById('checkoutContent').innerHTML = `
+                <div class="container">
+                    <div class="text-center py-5">
+                        <i class="fas fa-shopping-cart fa-4x text-muted mb-3"></i>
+                        <h3>Your cart is empty</h3>
+                        <p class="text-muted">Add some products to proceed with checkout.</p>
+                        <a href="products.html" class="btn btn-dark">Continue Shopping</a>
+                    </div>
+                </div>`;
+            return;
+        }
+
+        const user = authManager.getCurrentUser();
+        if (user) {
+            const set = (id, val) => { const el = document.getElementById(id); if (el && val) el.value = val; };
+            set('fullName', user.fullName || user.name || '');
+            set('email',    user.email   || '');
+            set('phone',    user.phone   || '');
+        }
+
+        displayOrderSummary();
+
+        document.querySelectorAll('.payment-method').forEach(card => {
+            card.addEventListener('click', function () {
+                document.querySelectorAll('.payment-method').forEach(c => c.classList.remove('selected'));
+                this.classList.add('selected');
+                this.querySelector('input[type="radio"]').checked = true;
+            });
+        });
+
+        document.getElementById('checkoutForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const fd = new FormData(this);
+            billingData = {
+                user_id:        authManager.getCurrentUser()?.id,
+                full_name:      fd.get('fullName'),
+                email:          fd.get('email'),
+                phone:          fd.get('phone'),
+                city:           fd.get('city'),
+                address:        fd.get('address'),
+                payment_method: fd.get('paymentMethod'),
+            };
+
+            const pmLabels = {
+                'credit-card':      '<i class="fas fa-credit-card me-1"></i>Credit/Debit Card',
+                'paypal':           '<i class="fab fa-paypal me-1"></i>PayPal',
+                'cash-on-delivery': '<i class="fas fa-money-bill-wave me-1"></i>Cash on Delivery',
+            };
+            document.getElementById('billingReview').innerHTML = `
+                <p class="mb-1"><strong>${escHtmlCo(billingData.full_name)}</strong></p>
+                <p class="mb-1">${escHtmlCo(billingData.email)}</p>
+                <p class="mb-1">${escHtmlCo(billingData.phone)}</p>
+                <p class="mb-1">${escHtmlCo(billingData.address)}, ${escHtmlCo(billingData.city)}</p>
+                <p class="mb-0 text-muted">${pmLabels[billingData.payment_method] || escHtmlCo(billingData.payment_method)}</p>`;
+
+            displayOrderSummary('orderSummaryPayment');
+
+            const isCard = billingData.payment_method === 'credit-card';
+            document.getElementById('cardFields').style.display     = isCard ? 'block' : 'none';
+            document.getElementById('nonCardConfirm').style.display = isCard ? 'none'  : 'block';
+            if (!isCard) {
+                const msgs = {
+                    'paypal':            'You selected PayPal. Click "Place Order" to confirm your order.',
+                    'cash-on-delivery':  'You selected Cash on Delivery. You will pay when your order is delivered.',
+                };
+                document.getElementById('nonCardMessage').textContent =
+                    msgs[billingData.payment_method] || 'Click "Place Order" to confirm your order.';
+            }
+
+            document.getElementById('checkoutContent').style.display = 'none';
+            document.getElementById('paymentSection').style.display  = 'block';
+            setStep('payment');
+            window.scrollTo(0, 0);
+        });
+
+        document.getElementById('backToInfoBtn').addEventListener('click', function () {
+            document.getElementById('paymentSection').style.display  = 'none';
+            document.getElementById('checkoutContent').style.display = 'block';
+            setStep('info');
+            window.scrollTo(0, 0);
+        });
+
+        document.getElementById('editBillingBtn').addEventListener('click', function () {
+            document.getElementById('backToInfoBtn').click();
+        });
+
+        document.getElementById('cardNumber').addEventListener('input', function () {
+            const raw = this.value.replace(/\D/g, '').substring(0, 16);
+            this.value = raw.replace(/(.{4})/g, '$1 ').trim();
+        });
+
+        document.getElementById('cardExpiry').addEventListener('input', function () {
+            let v = this.value.replace(/\D/g, '').substring(0, 4);
+            if (v.length >= 3) v = v.substring(0, 2) + '/' + v.substring(2);
+            this.value = v;
+        });
+
+        document.getElementById('cardCvv').addEventListener('input', function () {
+            this.value = this.value.replace(/\D/g, '').substring(0, 4);
+        });
+
+        document.getElementById('paymentForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            if (!billingData) {
+                document.getElementById('backToInfoBtn').click();
+                return;
+            }
+
+            const errDiv = document.getElementById('paymentError');
+            errDiv.style.display = 'none';
+            errDiv.innerHTML     = '';
+
+            let paymentLast4  = '';
+            let paymentStatus = 'pending';
+
+            if (billingData.payment_method === 'credit-card') {
+                const cardName   = document.getElementById('cardName').value.trim();
+                const cardNum    = document.getElementById('cardNumber').value.replace(/\s/g, '');
+                const cardExpiry = document.getElementById('cardExpiry').value.trim();
+                const cardCvv    = document.getElementById('cardCvv').value.trim();
+
+                const errs = [];
+                if (cardName.length < 3)
+                    errs.push('Cardholder name must be at least 3 characters.');
+                if (!/^\d{13,19}$/.test(cardNum))
+                    errs.push('Card number must be 13–19 digits.');
+                if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(cardExpiry)) {
+                    errs.push('Expiry date must be in MM/YY format (e.g. 12/27).');
+                } else {
+                    const [mm, yy] = cardExpiry.split('/');
+                    const expDate  = new Date(2000 + parseInt(yy), parseInt(mm) - 1, 1);
+                    const today    = new Date();
+                    if (expDate < new Date(today.getFullYear(), today.getMonth(), 1))
+                        errs.push('This card has expired.');
+                }
+                if (!/^\d{3,4}$/.test(cardCvv))
+                    errs.push('CVV must be 3 or 4 digits.');
+
+                if (errs.length > 0) {
+                    errDiv.innerHTML     = errs.map(m => `<div>• ${m}</div>`).join('');
+                    errDiv.style.display = 'block';
+                    return;
+                }
+
+                paymentLast4  = cardNum.slice(-4);
+                paymentStatus = 'simulated_paid';
+
+            } else if (billingData.payment_method === 'cash-on-delivery') {
+                paymentStatus = 'cod';
+            }
+
+            const btn      = document.getElementById('placeOrderBtn');
+            const origHTML = btn.innerHTML;
+            btn.innerHTML  = '<span class="spinner-border spinner-border-sm me-2" role="status"></span>Placing order…';
+            btn.disabled   = true;
+
+            try {
+                const payload = {
+                    ...billingData,
+                    payment_last4:  paymentLast4,
+                    payment_status: paymentStatus,
+                };
+
+                console.log('[Viora Checkout] Sending order:', {
+                    ...payload,
+                    payment_last4: paymentLast4 ? '••••' + paymentLast4 : '(none)',
+                });
+
+                const resp = await fetch('api/orders/create_order.php', {
+                    method:      'POST',
+                    headers:     { 'Content-Type': 'application/json' },
+                    credentials: 'same-origin',
+                    body:        JSON.stringify(payload),
+                });
+
+                const data = await resp.json();
+                console.log('[Viora Checkout] create_order.php response:', data);
+
+                if (data.success) {
+
+                    cartManager.cart = [];
+                    cartManager._lsSet('luxora_cart', []);
+                    cartManager.updateCartCount();
+
+                    document.getElementById('orderNumber').textContent = `ORD-${data.order_id}`;
+
+                    document.getElementById('paymentSection').style.display = 'none';
+                    document.getElementById('orderSuccess').style.display   = 'block';
+                    setStep('complete');
+                    window.scrollTo(0, 0);
+
+                } else if (data.errors) {
+
+                    const msgs = Object.values(data.errors).join(' ');
+                    errDiv.textContent   = msgs + ' Please click Back to fix your billing information.';
+                    errDiv.style.display = 'block';
+                    btn.innerHTML = origHTML;
+                    btn.disabled  = false;
+
+                } else {
+                    errDiv.textContent   = data.message || 'Order failed. Please try again.';
+                    errDiv.style.display = 'block';
+                    btn.innerHTML = origHTML;
+                    btn.disabled  = false;
+                }
+
+            } catch (err) {
+                console.error('[Viora Checkout] fetch error:', err);
+                errDiv.textContent   = 'Cannot reach server — make sure XAMPP is running.';
+                errDiv.style.display = 'block';
+                btn.innerHTML = origHTML;
+                btn.disabled  = false;
+            }
+        });
+    });
+
+    function displayOrderSummary(containerId = 'orderSummary') {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+
+        const subtotal = cartManager.getCartTotal();
+        const shipping = subtotal > 0 ? (subtotal > 100 ? 0 : 10) : 0;
+        const discount = subtotal > 500 ? subtotal * 0.1 : 0;
+        const total    = subtotal + shipping - discount;
+
+        container.innerHTML = `
+            <div class="order-items mb-4">
+                ${cartManager.cart.map(item => `
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div>
+                            <h6 class="mb-0">${item.name}</h6>
+                            <small class="text-muted">Qty: ${item.quantity}</small>
+                        </div>
+                        <span>$${(item.price * item.quantity).toFixed(2)}</span>
+                    </div>`).join('')}
+            </div>
+            <hr>
+            <div class="summary-row">
+                <span>Subtotal:</span>
+                <span>$${subtotal.toFixed(2)}</span>
+            </div>
+            <div class="summary-row">
+                <span>Shipping:</span>
+                <span>${shipping === 0 ? 'FREE' : '$' + shipping.toFixed(2)}</span>
+            </div>
+            ${discount > 0 ? `
+            <div class="summary-row text-success">
+                <span>Discount (10%):</span>
+                <span>-$${discount.toFixed(2)}</span>
+            </div>` : ''}
+            <div class="summary-row total">
+                <span>Total:</span>
+                <span>$${total.toFixed(2)}</span>
+            </div>
+            ${shipping > 0 ? '<p class="text-muted small mt-2">Free shipping on orders over $100</p>' : ''}
+            ${discount > 0 ? '<p class="text-success small mt-2">10% discount applied on orders over $500</p>' : ''}`;
+    }
+
+    function escHtmlCo(s) {
+        return String(s || '')
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    </script>
+</body>
+</html>

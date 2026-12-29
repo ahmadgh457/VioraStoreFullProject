@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - Viora</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-dark" href="index.html">
+                <i class="fas fa-gem text-warning me-2"></i>Viora
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link position-relative" href="wishlist.html">
+                            <i class="fas fa-heart"></i>
+                            <span class="wishlist-count position-absolute top-0 start-100 translate-middle badge rounded-circle bg-danger" id="wishlistCount">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link position-relative" href="cart.html">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count position-absolute top-0 start-100 translate-middle badge rounded-circle bg-danger" id="cartCount">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link login-link" href="login.html">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="admin-login.html">Admin</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-3 bg-light">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Home</a></li>
+                    <li class="breadcrumb-item"><a href="products.html" class="text-decoration-none">Products</a></li>
+                    <li class="breadcrumb-item active">Product Details</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container">
+            <div id="productDetails">
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold">Related Products</h2>
+                <p class="text-muted">You might also like these items</p>
+            </div>
+            <div class="row" id="relatedProducts">
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h3 class="mb-4">Customer Reviews</h3>
+                    <div id="reviewsSection">
+
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Write a Review</h5>
+                            <form id="reviewForm">
+                                <div class="mb-3">
+                                    <label class="form-label">Rating</label>
+                                    <div class="rating-input">
+                                        <i class="fas fa-star text-warning" data-rating="1"></i>
+                                        <i class="fas fa-star text-warning" data-rating="2"></i>
+                                        <i class="fas fa-star text-warning" data-rating="3"></i>
+                                        <i class="fas fa-star text-warning" data-rating="4"></i>
+                                        <i class="fas fa-star text-warning" data-rating="5"></i>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Your Name</label>
+                                    <input type="text" class="form-control" id="reviewName" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Review</label>
+                                    <textarea class="form-control" id="reviewText" rows="4" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-dark">Submit Review</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5 class="mb-3">Viora</h5>
+                    <p>Your premier destination for luxury fashion accessories.</p>
+                    <div class="d-flex gap-3">
+                        <a href="https://www.facebook.com/profile.php?id=61589775606594" target="_blank" rel="noopener noreferrer" class="text-white"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="https://www.instagram.com/viorastore45/" target="_blank" rel="noopener noreferrer" class="text-white"><i class="fab fa-instagram fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <h6 class="mb-3">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white text-decoration-none">Home</a></li>
+                        <li><a href="products.html" class="text-white text-decoration-none">Products</a></li>
+                        <li><a href="about.html" class="text-white text-decoration-none">About</a></li>
+                        <li><a href="contact.html" class="text-white text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="mb-3">Categories</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="products.html?category=bags" class="text-white text-decoration-none">Bags</a></li>
+                        <li><a href="products.html?category=watches" class="text-white text-decoration-none">Watches</a></li>
+                        <li><a href="products.html?category=wallets" class="text-white text-decoration-none">Wallets</a></li>
+                        <li><a href="products.html?category=sunglasses" class="text-white text-decoration-none">Sunglasses</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="mb-3">Contact Info</h6>
+                    <p><i class="fas fa-phone me-2"></i> +970 59 123 4567</p>
+                    <p><i class="fas fa-envelope me-2"></i> info@viora.ps</p>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> Rafidia, Nablus, Palestine</p>
+                </div>
+            </div>
+            <hr class="my-4 bg-white">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2026 Viora. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="assets/js/products.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+
+    let selectedRating = 5;
+    let currentProduct = null;
+
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const ratingStars = document.querySelectorAll('.rating-input i');
+        ratingStars.forEach(star => {
+            star.addEventListener('click', function () {
+                selectedRating = parseInt(this.dataset.rating);
+                updateRatingDisplay(selectedRating);
+            });
+            star.addEventListener('mouseenter', function () {
+                updateRatingDisplay(parseInt(this.dataset.rating));
+            });
+        });
+        document.querySelector('.rating-input').addEventListener('mouseleave', function () {
+            updateRatingDisplay(selectedRating);
+        });
+
+        if (typeof authManager !== 'undefined' && authManager.isLoggedIn()) {
+            const user = authManager.getCurrentUser();
+            if (user && user.name) {
+                const nameField = document.getElementById('reviewName');
+                nameField.value    = user.name;
+                nameField.readOnly = true;
+                nameField.title    = 'Logged in as ' + user.name;
+            }
+        }
+
+        const reviewForm = document.getElementById('reviewForm');
+        if (reviewForm) {
+            reviewForm.addEventListener('submit', handleReviewSubmit);
+        }
+    });
+
+    function updateRatingDisplay(rating) {
+        document.querySelectorAll('.rating-input i').forEach((star, index) => {
+            if (index < rating) {
+                star.classList.remove('far');
+                star.classList.add('fas', 'text-warning');
+            } else {
+                star.classList.remove('fas', 'text-warning');
+                star.classList.add('far');
+            }
+        });
+    }
+
+    async function handleReviewSubmit(event) {
+        event.preventDefault();
+
+        const name = document.getElementById('reviewName').value.trim();
+        const text = document.getElementById('reviewText').value.trim();
+
+        if (!name || name.length < 2) {
+            cartManager.showToast('Please enter your name (min 2 characters)', 'error');
+            return;
+        }
+        if (text.length < 10) {
+            cartManager.showToast('Review must be at least 10 characters', 'error');
+            return;
+        }
+        if (!currentProduct) {
+            cartManager.showToast('Product not found — please refresh the page', 'error');
+            return;
+        }
+
+        const submitBtn  = event.target.querySelector('button[type="submit"]');
+        const origLabel  = submitBtn.textContent;
+        submitBtn.disabled    = true;
+        submitBtn.textContent = 'Submitting…';
+
+        try {
+            const resp = await fetch('api/products/submit_review.php', {
+                method:      'POST',
+                credentials: 'same-origin',
+                headers:     { 'Content-Type': 'application/json' },
+                body:        JSON.stringify({
+                    product_id: currentProduct.id,
+                    rating:     selectedRating,
+                    review:     text,
+                    name:       name,
+                }),
+            });
+            const data = await resp.json();
+
+            if (data.success) {
+                cartManager.showToast('Review submitted successfully!', 'success');
+
+                document.getElementById('reviewText').value = '';
+                selectedRating = 5;
+                updateRatingDisplay(5);
+
+                await displayReviews();
+            } else {
+                cartManager.showToast(data.message || 'Could not submit review', 'error');
+            }
+        } catch (err) {
+            console.error('[Viora] Review submit error:', err);
+            cartManager.showToast('Could not connect to server — make sure XAMPP is running', 'error');
+        } finally {
+            submitBtn.disabled    = false;
+            submitBtn.textContent = origLabel;
+        }
+    }
+
+    async function displayReviews() {
+        if (!currentProduct) return;
+
+        const container = document.getElementById('reviewsSection');
+        if (!container) return;
+
+        container.innerHTML =
+            '<p class="text-muted"><i class="fas fa-spinner fa-spin me-2"></i>Loading reviews…</p>';
+
+        try {
+            const resp = await fetch(
+                `api/products/get_reviews.php?product_id=${currentProduct.id}`,
+                { credentials: 'same-origin' }
+            );
+            const data = await resp.json();
+
+            if (!data.success) {
+                container.innerHTML = '<p class="text-muted">Could not load reviews.</p>';
+                return;
+            }
+
+            if (data.reviews.length === 0) {
+                container.innerHTML =
+                    '<p class="text-muted">No reviews yet. Be the first to review this product!</p>';
+                return;
+            }
+
+            const html = data.reviews.map(r => `
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h6 class="mb-0">${esc(r.name)}</h6>
+                            <small class="text-muted">${formatDate(r.created_at)}</small>
+                        </div>
+                        <div class="product-rating mb-2">
+                            ${productDisplay.generateStars(r.rating)}
+                        </div>
+                        <p class="mb-0">${esc(r.review)}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            container.innerHTML = html;
+
+        } catch (err) {
+            console.error('[Viora] displayReviews error:', err);
+            container.innerHTML = '<p class="text-muted">Could not load reviews.</p>';
+        }
+    }
+
+    function esc(str) {
+        return String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    // ── Related products (unchanged — reads from productManager in memory) ─────
+    function displayRelatedProducts() {
+        const container = document.getElementById('relatedProducts');
+        if (!container || !currentProduct) return;
+
+        const relatedProducts = productManager.getProductsByCategory(currentProduct.category)
+            .filter(p => p.id !== currentProduct.id)
+            .slice(0, 4);
+
+        if (relatedProducts.length === 0) {
+            container.innerHTML = '<p class="text-muted">No related products found.</p>';
+            return;
+        }
+
+        container.innerHTML = relatedProducts
+            .map(product => productDisplay.generateProductCard(product))
+            .join('');
+    }
+
+    // ── Hook into productDisplay so reviews load whenever a product is shown ───
+    const originalDisplayProductDetails = productDisplay.displayProductDetails;
+    productDisplay.displayProductDetails = function (productId) {
+        originalDisplayProductDetails.call(this, productId);
+
+        // Store current product reference for review functions
+        currentProduct = productManager.getProductById(productId);
+
+        // Wait briefly for the product detail HTML to render, then load sections
+        setTimeout(() => {
+            displayRelatedProducts();
+            displayReviews(); // async — fire and forget is fine here
+        }, 100);
+    };
+    </script>
+</body>
+</html>

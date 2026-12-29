@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product - Viora Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="admin-dashboard.html">
+                <i class="fas fa-gem text-warning me-2"></i>Viora Admin
+            </a>
+            <div class="navbar-nav ms-auto">
+                <div class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-user me-1"></i>Admin
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="index.html">
+                            <i class="fas fa-store me-2"></i>View Store
+                        </a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#" id="adminLogout">
+                            <i class="fas fa-sign-out-alt me-2"></i>Logout
+                        </a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+
+            <nav class="col-md-3 col-lg-2 d-md-block admin-sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-dashboard.html">
+                                <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-products.html">
+                                <i class="fas fa-box me-2"></i>Products
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="admin-add-product.html">
+                                <i class="fas fa-plus me-2"></i>Add Product
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-orders.html">
+                                <i class="fas fa-shopping-cart me-2"></i>Orders
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-users.html">
+                                <i class="fas fa-users me-2"></i>Users
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-messages.html">
+                                <i class="fas fa-envelope me-2"></i>Messages
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-analytics.html">
+                                <i class="fas fa-chart-bar me-2"></i>Analytics
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-settings.html">
+                                <i class="fas fa-cog me-2"></i>Settings
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2" id="formTitle">Add New Product</h1>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <div class="btn-group me-2">
+                            <a href="admin-products.html" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left me-1"></i>Back to Products
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <form id="productForm">
+                                    <input type="hidden" id="productId">
+
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Product Name *</label>
+                                            <input type="text" class="form-control" id="productName" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Brand *</label>
+                                            <select class="form-select" id="productBrand" required>
+                                                <option value="">Select Brand</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Category *</label>
+                                            <select class="form-select" id="productCategory" required>
+                                                <option value="">Select Category</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Stock Quantity *</label>
+                                            <input type="number" class="form-control" id="productStock" min="0" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-4 mb-3">
+                                            <label class="form-label">Price *</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">$</span>
+                                                <input type="number" class="form-control" id="productPrice" step="0.01" min="0" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label class="form-label">Old Price</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">$</span>
+                                                <input type="number" class="form-control" id="productOldPrice" step="0.01" min="0">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label class="form-label">Badge</label>
+                                            <select class="form-select" id="productBadge">
+                                                <option value="">None</option>
+                                                <option value="New">New</option>
+                                                <option value="Sale">Sale</option>
+                                                <option value="Limited">Limited</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Product Description *</label>
+                                        <textarea class="form-control" id="productDescription" rows="4" required></textarea>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Product Image *</label>
+
+                                        <input type="hidden" id="productImage">
+                                        <div class="d-flex align-items-center gap-3 flex-wrap">
+                                            <label for="productImageFile" class="btn btn-outline-primary mb-0" style="cursor:pointer;">
+                                                <i class="fas fa-upload me-1"></i>Choose Image
+                                            </label>
+                                            <input type="file" id="productImageFile" accept="image/jpeg,image/png,image/webp" class="d-none">
+                                            <span id="imageFileName" class="text-muted small">No file chosen</span>
+                                            <button type="button" class="btn btn-sm btn-outline-secondary" id="clearImageBtn" style="display:none;">
+                                                <i class="fas fa-times me-1"></i>Clear
+                                            </button>
+                                        </div>
+                                        <div id="imageUploadStatus" class="mt-2" style="display:none;"></div>
+                                        <small class="text-muted mt-1 d-block">JPG, PNG or WebP &mdash; max 3 MB. For best results, use images with 1:1 aspect ratio.</small>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Image Preview</label>
+                                        <div id="imagePreview" class="border rounded p-3 text-center" style="min-height: 200px; background-color: #f8f9fa;">
+                                            <i class="fas fa-image fa-3x text-muted mb-2"></i>
+                                            <p class="text-muted mb-0">Image preview will appear here</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="productFeatured">
+                                                <label class="form-check-label" for="productFeatured">
+                                                    Featured Product
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="d-flex gap-2">
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-save me-2"></i>Save Product
+                                        </button>
+                                        <button type="button" class="btn btn-outline-secondary" onclick="resetForm()">
+                                            <i class="fas fa-undo me-2"></i>Reset
+                                        </button>
+                                        <a href="admin-products.html" class="btn btn-outline-danger">
+                                            <i class="fas fa-times me-2"></i>Cancel
+                                        </a>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="assets/js/products.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script src="assets/js/admin.js?v=6"></script>
+    <script>
+
+    const ADMIN_HDRS = {
+        'Content-Type':  'application/json',
+    };
+
+    const FALLBACK_BRANDS = [
+        'Royal Luxe', 'Diamond Elite', 'Premium Love', 'Stellar Style'
+    ];
+
+    const FALLBACK_CATEGORIES = [
+        { slug: 'bags',        name: 'Bags' },
+        { slug: 'watches',     name: 'Watches' },
+        { slug: 'wallets',     name: 'Wallets' },
+        { slug: 'sunglasses',  name: 'Sunglasses' },
+        { slug: 'accessories', name: 'Accessories' },
+        { slug: 'rings',       name: 'Rings' },
+        { slug: 'earrings',    name: 'Earrings' },
+        { slug: 'necklaces',   name: 'Necklaces' },
+    ];
+
+    document.addEventListener('DOMContentLoaded', async function () {
+
+        const origForm = document.getElementById('productForm');
+        if (!origForm) return;
+        const newForm = origForm.cloneNode(true);
+        origForm.parentNode.replaceChild(newForm, origForm);
+        const form = newForm;
+
+        const imagePathInput = form.querySelector('#productImage');
+        const fileInput      = form.querySelector('#productImageFile');
+        const imagePreview   = document.getElementById('imagePreview');
+        const imageFileName  = document.getElementById('imageFileName');
+        const clearImageBtn  = document.getElementById('clearImageBtn');
+        const uploadStatus   = document.getElementById('imageUploadStatus');
+
+        function showImagePreview(url) {
+            if (!imagePreview) return;
+            if (url) {
+                imagePreview.innerHTML =
+                    `<img src="${url}" alt="Product Preview" class="img-fluid" style="max-height:200px;"
+                          onerror="this.onerror=null;this.parentElement.innerHTML=
+                          '<i class=\\'fas fa-exclamation-triangle fa-2x text-danger mb-2\\'></i>'
+                          +'<p class=\\'text-danger mb-0\\'>Failed to load image</p>'">`;
+            } else {
+                imagePreview.innerHTML =
+                    `<i class="fas fa-image fa-3x text-muted mb-2"></i>
+                     <p class="text-muted mb-0">Image preview will appear here</p>`;
+            }
+        }
+
+        function resetFileUI() {
+            if (fileInput)     fileInput.value = '';
+            if (imageFileName) imageFileName.textContent = 'No file chosen';
+            if (clearImageBtn) clearImageBtn.style.display = 'none';
+            if (uploadStatus)  { uploadStatus.style.display = 'none'; uploadStatus.innerHTML = ''; }
+        }
+
+        if (fileInput) {
+            fileInput.addEventListener('change', async function () {
+                const file = this.files[0];
+                if (!file) return;
+
+                showImagePreview(URL.createObjectURL(file));
+                imageFileName.textContent    = file.name;
+                clearImageBtn.style.display  = '';
+                uploadStatus.style.display   = '';
+                uploadStatus.innerHTML       = '<span class="text-primary"><i class="fas fa-spinner fa-spin me-1"></i>Uploading&hellip;</span>';
+
+                const fd = new FormData();
+                fd.append('image', file);
+
+                try {
+                    const resp = await fetch('api/admin/products/upload_product_image.php', {
+                        method:      'POST',
+                        credentials: 'same-origin',
+                        body:        fd,
+                    });
+                    const data = await resp.json();
+
+                    if (data.success) {
+                        imagePathInput.value = data.image_path;
+                        uploadStatus.innerHTML = '<span class="text-success"><i class="fas fa-check-circle me-1"></i>Image uploaded successfully</span>';
+                    } else {
+
+                        showImagePreview(imagePathInput.value);
+                        resetFileUI();
+                        uploadStatus.style.display = '';
+                        uploadStatus.innerHTML = `<span class="text-danger"><i class="fas fa-times-circle me-1"></i>${data.message || 'Upload failed'}</span>`;
+                    }
+                } catch (err) {
+                    showImagePreview(imagePathInput.value);
+                    resetFileUI();
+                    uploadStatus.style.display = '';
+                    uploadStatus.innerHTML = '<span class="text-danger"><i class="fas fa-times-circle me-1"></i>Upload failed &mdash; check server connection</span>';
+                }
+            });
+        }
+
+        if (clearImageBtn) {
+            clearImageBtn.addEventListener('click', function () {
+                imagePathInput.value = '';
+                resetFileUI();
+                showImagePreview('');
+            });
+        }
+
+        const brandSelect = form.querySelector('#productBrand');
+        if (brandSelect) {
+
+            const pmBrands = (typeof productManager !== 'undefined') ? productManager.getBrands() : [];
+            const merged   = [...new Set([...FALLBACK_BRANDS, ...pmBrands])].sort();
+
+            brandSelect.innerHTML = '<option value="">Select Brand</option>';
+            merged.forEach(brand => {
+                const opt = document.createElement('option');
+                opt.value       = brand;
+                opt.textContent = brand;
+                brandSelect.appendChild(opt);
+            });
+            console.log('[Viora Admin] Brand dropdown populated:', merged);
+        }
+
+        const categorySelect = form.querySelector('#productCategory');
+
+        function fillCategorySelect(cats) {
+            if (!categorySelect) return;
+            const current = categorySelect.value;
+            categorySelect.innerHTML = '<option value="">Select Category</option>';
+            cats.forEach(cat => {
+                const opt = document.createElement('option');
+                opt.value       = cat.slug;
+                opt.textContent = cat.name;
+                categorySelect.appendChild(opt);
+            });
+            if (current) categorySelect.value = current;
+        }
+
+        fillCategorySelect(FALLBACK_CATEGORIES);
+        console.log('[Viora Admin] Category dropdown pre-filled with fallback:', FALLBACK_CATEGORIES.length, 'categories');
+
+        try {
+            const catResp = await fetch('api/admin/products/get_categories.php');
+            const catData = await catResp.json();
+            if (catData.success && Array.isArray(catData.categories) && catData.categories.length > 0) {
+                fillCategorySelect(catData.categories);
+                console.log('[Viora Admin] Category dropdown upgraded from API:', catData.categories.length, catData.categories);
+            } else {
+                console.warn('[Viora Admin] Categories API returned no data — keeping fallback', catData);
+            }
+        } catch (err) {
+            console.warn('[Viora Admin] Categories API unavailable — keeping fallback list', err);
+        }
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const editId    = urlParams.get('id');
+
+        if (editId) {
+            try {
+                const pResp = await fetch(`api/products/get_product.php?id=${encodeURIComponent(editId)}`);
+                const pData = await pResp.json();
+
+                if (pData.success && pData.product) {
+                    const p = pData.product;
+
+                    const titleEl = document.getElementById('formTitle');
+                    if (titleEl) titleEl.textContent = 'Edit Product';
+
+                    form.querySelector('#productId').value          = p.id;
+                    form.querySelector('#productName').value        = p.name        || '';
+                    form.querySelector('#productPrice').value       = p.price       || '';
+                    form.querySelector('#productOldPrice').value    = p.old_price   || '';
+                    form.querySelector('#productDescription').value = p.description || '';
+                    form.querySelector('#productStock').value       = p.stock       || 0;
+                    form.querySelector('#productImage').value       = p.image       || '';
+                    form.querySelector('#productFeatured').checked  = p.featured == 1;
+
+                    const badgeEl = form.querySelector('#productBadge');
+                    if (badgeEl && p.badge) badgeEl.value = p.badge;
+
+                    if (brandSelect && p.brand) {
+                        const exists = Array.from(brandSelect.options).some(o => o.value === p.brand);
+                        if (!exists) {
+                            const opt = document.createElement('option');
+                            opt.value = opt.textContent = p.brand;
+                            brandSelect.appendChild(opt);
+                            console.log('[Viora Admin] Brand added dynamically for edit:', p.brand);
+                        }
+                        brandSelect.value = p.brand;
+                    }
+
+                    if (categorySelect && p.category_slug) {
+                        categorySelect.value = p.category_slug;
+                    }
+
+                    showImagePreview(p.image);
+                    console.log('[Viora Admin] Product loaded for editing:', p.id, p.name);
+                } else {
+                    console.warn('[Viora Admin] Product not found for id:', editId, pData.message);
+                }
+            } catch (err) {
+                console.warn('[Viora Admin] Could not fetch product for editing:', err);
+            }
+        }
+
+        form.addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const productId     = form.querySelector('#productId').value;
+            const name          = form.querySelector('#productName').value.trim();
+            const brand         = form.querySelector('#productBrand').value.trim();
+            const categorySlug  = form.querySelector('#productCategory').value;
+            const price         = parseFloat(form.querySelector('#productPrice').value);
+            const oldPriceRaw   = form.querySelector('#productOldPrice').value;
+            const old_price     = (oldPriceRaw !== '' && !isNaN(parseFloat(oldPriceRaw)))
+                                    ? parseFloat(oldPriceRaw) : null;
+            const description   = form.querySelector('#productDescription').value.trim();
+            const stock         = parseInt(form.querySelector('#productStock').value) || 0;
+            const image         = form.querySelector('#productImage').value.trim();
+            const featured      = form.querySelector('#productFeatured').checked;
+            const badgeEl       = form.querySelector('#productBadge');
+            const badge         = badgeEl ? badgeEl.value : '';
+
+            if (!name || name.length < 2)   { alert('Product name is required (min 2 chars)'); return; }
+            if (!brand)                      { alert('Brand is required'); return; }
+            if (!categorySlug)               { alert('Category is required'); return; }
+            if (!price || price <= 0)        { alert('Price must be greater than 0'); return; }
+            if (!description || description.length < 10) { alert('Description required (min 10 chars)'); return; }
+            if (stock < 0)                   { alert('Stock cannot be negative'); return; }
+            if (!image)                      { alert('Please upload a product image.'); return; }
+
+            const submitBtn = form.querySelector('button[type="submit"]');
+            if (submitBtn) { submitBtn.disabled = true; submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Saving...'; }
+
+            const endpoint = productId
+                ? 'api/admin/products/update_product.php'
+                : 'api/admin/products/add_product.php';
+
+            const payload = { name, brand, category_slug: categorySlug, price, old_price,
+                              description, stock, image, featured, badge };
+            if (productId) payload.id = parseInt(productId);
+
+            try {
+                const saveResp = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: ADMIN_HDRS,
+                    credentials: 'same-origin',
+                    body: JSON.stringify(payload),
+                });
+                const saveData = await saveResp.json();
+                console.log('[Viora Admin] Save product response:', saveData);
+
+                if (saveData.success) {
+                    alert(saveData.message || 'Product saved successfully!');
+                    window.location.href = 'admin-products.html';
+                } else {
+                    alert('Error: ' + (saveData.message || 'Failed to save product'));
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = '<i class="fas fa-save me-2"></i>Save Product';
+                    }
+                }
+            } catch (err) {
+                console.error('[Viora Admin] Save product error:', err);
+                alert('Could not connect to server — make sure XAMPP is running.');
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fas fa-save me-2"></i>Save Product';
+                }
+            }
+        });
+    });
+
+    function resetForm() {
+        if (confirm('Are you sure you want to reset the form? All unsaved changes will be lost.')) {
+            document.getElementById('productForm').reset();
+
+            const hiddenImg = document.getElementById('productImage');
+            if (hiddenImg) hiddenImg.value = '';
+
+            const fi = document.getElementById('productImageFile');
+            const fn = document.getElementById('imageFileName');
+            const cb = document.getElementById('clearImageBtn');
+            const us = document.getElementById('imageUploadStatus');
+            if (fi) fi.value = '';
+            if (fn) fn.textContent = 'No file chosen';
+            if (cb) cb.style.display = 'none';
+            if (us) { us.style.display = 'none'; us.innerHTML = ''; }
+
+            const imagePreview = document.getElementById('imagePreview');
+            if (imagePreview) {
+                imagePreview.innerHTML =
+                    `<i class="fas fa-image fa-3x text-muted mb-2"></i>
+                     <p class="text-muted mb-0">Image preview will appear here</p>`;
+            }
+        }
+    }
+    </script>
+</body>
+</html>

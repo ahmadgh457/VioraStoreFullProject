@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Viora Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="admin-dashboard.html">
+                <i class="fas fa-gem text-warning me-2"></i>Viora Admin
+            </a>
+            <div class="navbar-nav ms-auto">
+                <div class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-user me-1"></i>Admin
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="index.html">
+                            <i class="fas fa-store me-2"></i>View Store
+                        </a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#" id="adminLogout">
+                            <i class="fas fa-sign-out-alt me-2"></i>Logout
+                        </a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+
+            <nav class="col-md-3 col-lg-2 d-md-block admin-sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-dashboard.html">
+                                <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-products.html">
+                                <i class="fas fa-box me-2"></i>Products
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-add-product.html">
+                                <i class="fas fa-plus me-2"></i>Add Product
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-orders.html">
+                                <i class="fas fa-shopping-cart me-2"></i>Orders
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-users.html">
+                                <i class="fas fa-users me-2"></i>Users
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-messages.html">
+                                <i class="fas fa-envelope me-2"></i>Messages
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-analytics.html">
+                                <i class="fas fa-chart-bar me-2"></i>Analytics
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="admin-settings.html">
+                                <i class="fas fa-cog me-2"></i>Settings
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2">Settings</h1>
+                </div>
+
+                <ul class="nav nav-tabs mb-4" id="settingsTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="store-tab"
+                                data-bs-toggle="tab" data-bs-target="#store"
+                                type="button" role="tab">
+                            <i class="fas fa-store me-2"></i>Store Information
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="profile-tab"
+                                data-bs-toggle="tab" data-bs-target="#profile"
+                                type="button" role="tab">
+                            <i class="fas fa-user me-2"></i>Admin Profile
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="security-tab"
+                                data-bs-toggle="tab" data-bs-target="#security"
+                                type="button" role="tab">
+                            <i class="fas fa-lock me-2"></i>Security
+                        </button>
+                    </li>
+                </ul>
+
+                <div class="tab-content" id="settingsTabContent">
+
+                    <div class="tab-pane fade show active" id="store" role="tabpanel">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Store Email</label>
+                                        <input type="email" class="form-control" value="info@viora.ps" readonly>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Phone Number</label>
+                                        <input type="tel" class="form-control" value="+970 59 123 4567" readonly>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Website</label>
+                                    <input type="url" class="form-control" value="https://viora.ps" readonly>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Address</label>
+                                    <textarea class="form-control" rows="2" readonly>Rafidia, Nablus, Palestine</textarea>
+                                </div>
+                                <div class="mb-0">
+                                    <label class="form-label">Description</label>
+                                    <textarea class="form-control" rows="3" readonly>Luxury fashion and accessories store offering premium quality products with exceptional customer service.</textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="profile" role="tabpanel">
+                        <div class="card">
+                            <div class="card-body">
+
+                                <div id="profileFeedback" class="mb-3" style="display:none;"></div>
+
+                                <form id="profileSettingsForm" novalidate>
+                                    <div class="row">
+
+                                        <div class="col-md-4 text-center mb-4">
+                                            <img id="adminAvatar"
+                                                 src="https://picsum.photos/seed/admin-avatar/150/150.jpg"
+                                                 alt="Admin Avatar"
+                                                 class="rounded-circle mb-3"
+                                                 style="width:150px;height:150px;object-fit:cover;">
+
+                                            <input type="file"
+                                                   id="avatarFileInput"
+                                                   accept=".jpg,.jpeg,.png,.webp"
+                                                   class="d-none">
+
+                                            <div>
+                                                <button type="button"
+                                                        id="changeAvatarBtn"
+                                                        class="btn btn-outline-primary btn-sm">
+                                                    <i class="fas fa-camera me-1"></i>Change Avatar
+                                                </button>
+                                            </div>
+
+                                            <div id="avatarStatus" class="small mt-2"></div>
+                                            <small class="text-muted d-block mt-1">
+                                                JPG, PNG or WebP &bull; Max 2 MB
+                                            </small>
+                                        </div>
+
+                                        <div class="col-md-8">
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="mb-3">
+                                                        <label class="form-label">First Name</label>
+                                                        <input type="text"
+                                                               class="form-control"
+                                                               id="adminFirstName"
+                                                               placeholder="First name">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="mb-3">
+                                                        <label class="form-label">Last Name</label>
+                                                        <input type="text"
+                                                               class="form-control"
+                                                               id="adminLastName"
+                                                               placeholder="Last name">
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label class="form-label">Login Email</label>
+                                                <input type="email"
+                                                       class="form-control"
+                                                       id="adminEmail"
+                                                       readonly>
+                                                <div class="form-text">
+                                                    Login credential — cannot be changed here.
+                                                </div>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label class="form-label">Phone</label>
+                                                <input type="tel"
+                                                       class="form-control"
+                                                       id="adminPhone"
+                                                       placeholder="+970 59 …">
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label class="form-label">Bio</label>
+                                                <textarea class="form-control"
+                                                          id="adminBio"
+                                                          rows="3"
+                                                          placeholder="Short bio…"></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="d-flex justify-content-end">
+                                        <button type="submit" id="saveProfileBtn" class="btn btn-primary">
+                                            <i class="fas fa-save me-2"></i>Save Profile
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="security" role="tabpanel">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="card-title mb-0">Change Password</h5>
+                                    </div>
+                                    <div class="card-body">
+
+                                        <div id="pwdFeedback" class="mb-3" style="display:none;"></div>
+
+                                        <form id="changePasswordForm" novalidate>
+                                            <div class="mb-3">
+                                                <label class="form-label">Current Password</label>
+                                                <input type="password"
+                                                       class="form-control"
+                                                       id="currentPassword"
+                                                       required
+                                                       autocomplete="current-password">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">New Password</label>
+                                                <input type="password"
+                                                       class="form-control"
+                                                       id="newPassword"
+                                                       required
+                                                       autocomplete="new-password">
+                                                <div class="form-text">Minimum 8 characters.</div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Confirm New Password</label>
+                                                <input type="password"
+                                                       class="form-control"
+                                                       id="confirmPassword"
+                                                       required
+                                                       autocomplete="new-password">
+                                            </div>
+                                            <button type="submit" id="changePwdBtn" class="btn btn-primary">
+                                                <i class="fas fa-lock me-2"></i>Change Password
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="assets/js/products.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script src="assets/js/admin.js?v=6"></script>
+    <script>
+
+    const ADMIN_HDRS_SET = {
+        'Content-Type':  'application/json',
+    };
+    const DEFAULT_AVATAR = 'https://picsum.photos/seed/admin-avatar/150/150.jpg';
+
+    document.addEventListener('DOMContentLoaded', async function () {
+
+        const adminManager = new AdminManager();
+        if (!adminManager.isAdmin) {
+            window.location.href = 'admin-login.html';
+            return;
+        }
+
+        stripAndReplace('profileSettingsForm');
+        stripAndReplace('changePasswordForm');
+
+        document.getElementById('changeAvatarBtn')
+            .addEventListener('click', () => {
+                document.getElementById('avatarFileInput').click();
+            });
+        document.getElementById('avatarFileInput')
+            .addEventListener('change', handleAvatarUpload);
+
+        document.getElementById('profileSettingsForm')
+            .addEventListener('submit', handleProfileSave);
+
+        document.getElementById('changePasswordForm')
+            .addEventListener('submit', handlePasswordChange);
+
+        await loadProfileFromAPI();
+    });
+
+    function stripAndReplace(formId) {
+        const original = document.getElementById(formId);
+        if (!original) return;
+        const clone = original.cloneNode(true);
+        original.parentNode.replaceChild(clone, original);
+    }
+
+    async function loadProfileFromAPI() {
+        try {
+            const resp = await fetch('api/admin/get_profile.php', {
+                credentials: 'same-origin',
+            });
+            const data = await resp.json();
+            if (!data.success) {
+                console.warn('[Settings] get_profile failed:', data.message);
+                return;
+            }
+            const p = data.profile;
+
+            setFieldVal('adminFirstName', p.first_name);
+            setFieldVal('adminLastName',  p.last_name);
+            setFieldVal('adminEmail',     p.email);
+            setFieldVal('adminPhone',     p.phone);
+
+            const bioEl = document.getElementById('adminBio');
+            if (bioEl) bioEl.value = p.bio || '';
+
+            if (p.avatar) {
+                document.getElementById('adminAvatar').src =
+                    p.avatar + '?t=' + Date.now();
+            }
+        } catch (err) {
+            console.error('[Settings] loadProfileFromAPI error:', err);
+        }
+    }
+
+    async function handleAvatarUpload() {
+        const input = document.getElementById('avatarFileInput');
+        if (!input.files || !input.files[0]) return;
+
+        const file  = input.files[0];
+        const imgEl = document.getElementById('adminAvatar');
+
+        const reader = new FileReader();
+        reader.onload = (e) => { imgEl.src = e.target.result; };
+        reader.readAsDataURL(file);
+
+        setAvatarStatus('info', '<i class="fas fa-spinner fa-spin me-1"></i>Uploading…');
+
+        const formData = new FormData();
+        formData.append('avatar', file);
+
+        try {
+            const resp = await fetch('api/admin/upload_avatar.php', {
+                method:      'POST',
+                credentials: 'same-origin',
+
+                body:        formData
+            });
+            const data = await resp.json();
+
+            if (data.success) {
+
+                imgEl.src = data.avatar_url + '?t=' + Date.now();
+                setAvatarStatus('success', '<i class="fas fa-check me-1"></i>Avatar saved.');
+            } else {
+                setAvatarStatus('error', data.message || 'Upload failed.');
+                imgEl.src = DEFAULT_AVATAR;
+            }
+        } catch (err) {
+            console.error('[Settings] upload_avatar error:', err);
+            setAvatarStatus('error', 'Network error — please try again.');
+            imgEl.src = DEFAULT_AVATAR;
+        }
+
+        input.value = '';
+    }
+
+    async function handleProfileSave(e) {
+        e.preventDefault();
+
+        const payload = {
+            first_name: (document.getElementById('adminFirstName')?.value || '').trim(),
+            last_name:  (document.getElementById('adminLastName')?.value  || '').trim(),
+            phone:      (document.getElementById('adminPhone')?.value     || '').trim(),
+            bio:        (document.getElementById('adminBio')?.value       || '').trim()
+
+        };
+
+        const btn = document.getElementById('saveProfileBtn');
+        btn.disabled  = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Saving…';
+
+        try {
+            const resp = await fetch('api/admin/update_profile.php', {
+                method:      'POST',
+                credentials: 'same-origin',
+                headers:     ADMIN_HDRS_SET,
+                body:        JSON.stringify(payload)
+            });
+            const data = await resp.json();
+
+            if (data.success) {
+                showProfileFeedback('success', data.message || 'Profile saved.');
+            } else {
+                showProfileFeedback('error', data.message || 'Failed to save profile.');
+            }
+        } catch (err) {
+            console.error('[Settings] update_profile error:', err);
+            showProfileFeedback('error', 'Network error — please try again.');
+        } finally {
+            btn.disabled  = false;
+            btn.innerHTML = '<i class="fas fa-save me-2"></i>Save Profile';
+        }
+    }
+
+    async function handlePasswordChange(e) {
+        e.preventDefault();
+
+        const currentPwd = (document.getElementById('currentPassword')?.value || '').trim();
+        const newPwd     =  document.getElementById('newPassword')?.value     || '';
+        const confirmPwd =  document.getElementById('confirmPassword')?.value || '';
+
+        if (!currentPwd || !newPwd || !confirmPwd) {
+            showPwdFeedback('error', 'All three password fields are required.');
+            return;
+        }
+        if (newPwd.length < 8) {
+            showPwdFeedback('error', 'New password must be at least 8 characters.');
+            return;
+        }
+        if (newPwd !== confirmPwd) {
+            showPwdFeedback('error', 'New passwords do not match.');
+            return;
+        }
+
+        const btn = document.getElementById('changePwdBtn');
+        btn.disabled  = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Changing…';
+
+        try {
+            const resp = await fetch('api/admin/change_password.php', {
+                method:      'POST',
+                credentials: 'same-origin',
+                headers:     ADMIN_HDRS_SET,
+                body:        JSON.stringify({
+                    current_password: currentPwd,
+                    new_password:     newPwd,
+                    confirm_password: confirmPwd
+                })
+            });
+            const data = await resp.json();
+
+            if (data.success) {
+                showPwdFeedback('success', data.message || 'Password updated successfully.');
+                document.getElementById('changePasswordForm').reset();
+            } else {
+                showPwdFeedback('error', data.message || 'Password change failed.');
+            }
+        } catch (err) {
+            console.error('[Settings] change_password error:', err);
+            showPwdFeedback('error', 'Network error — please try again.');
+        } finally {
+            btn.disabled  = false;
+            btn.innerHTML = '<i class="fas fa-lock me-2"></i>Change Password';
+        }
+    }
+
+    function setFieldVal(id, value) {
+        const el = document.getElementById(id);
+        if (el) el.value = value || '';
+    }
+
+    function setAvatarStatus(type, html) {
+        const el = document.getElementById('avatarStatus');
+        if (!el) return;
+        const colorMap = { info: 'text-secondary', success: 'text-success', error: 'text-danger' };
+        el.className = 'small mt-2 ' + (colorMap[type] || 'text-secondary');
+        el.innerHTML = html;
+    }
+
+    function showProfileFeedback(type, message) {
+        const el = document.getElementById('profileFeedback');
+        if (!el) return;
+        const cls  = type === 'success' ? 'alert-success' : 'alert-danger';
+        const icon = type === 'success' ? 'check-circle'  : 'exclamation-triangle';
+        el.className    = 'alert ' + cls + ' d-flex align-items-center';
+        el.innerHTML    = '<i class="fas fa-' + icon + ' me-2"></i><span>' + message + '</span>';
+        el.style.display = 'flex';
+
+        if (type === 'success') {
+            setTimeout(() => { el.style.display = 'none'; }, 4000);
+        }
+    }
+
+    function showPwdFeedback(type, message) {
+        const el = document.getElementById('pwdFeedback');
+        if (!el) return;
+        const cls  = type === 'success' ? 'alert-success' : 'alert-danger';
+        const icon = type === 'success' ? 'check-circle'  : 'exclamation-triangle';
+        el.className    = 'alert ' + cls + ' d-flex align-items-center';
+        el.innerHTML    = '<i class="fas fa-' + icon + ' me-2"></i><span>' + message + '</span>';
+        el.style.display = 'flex';
+        if (type === 'success') {
+            setTimeout(() => { el.style.display = 'none'; }, 4000);
+        }
+    }
+    </script>
+</body>
+</html>

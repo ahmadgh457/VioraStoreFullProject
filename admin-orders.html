@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Orders - Viora</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="admin-dashboard.html">
+                <i class="fas fa-gem text-warning me-2"></i>Viora Admin
+            </a>
+            <div class="navbar-nav ms-auto">
+                <div class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-user me-1"></i>Admin
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="index.html">
+                            <i class="fas fa-store me-2"></i>View Store
+                        </a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#" id="adminLogout">
+                            <i class="fas fa-sign-out-alt me-2"></i>Logout
+                        </a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+
+            <nav class="col-md-3 col-lg-2 d-md-block admin-sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-dashboard.html">
+                                <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-products.html">
+                                <i class="fas fa-box me-2"></i>Products
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-add-product.html">
+                                <i class="fas fa-plus me-2"></i>Add Product
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="admin-orders.html">
+                                <i class="fas fa-shopping-cart me-2"></i>Orders
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-users.html">
+                                <i class="fas fa-users me-2"></i>Users
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-messages.html">
+                                <i class="fas fa-envelope me-2"></i>Messages
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-analytics.html">
+                                <i class="fas fa-chart-bar me-2"></i>Analytics
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-settings.html">
+                                <i class="fas fa-cog me-2"></i>Settings
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2">Orders Management</h1>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <div class="btn-group me-2">
+                            <button class="btn btn-outline-secondary" onclick="exportOrders()">
+                                <i class="fas fa-download me-1"></i>Export
+                            </button>
+                            <button class="btn btn-primary" onclick="printOrders()">
+                                <i class="fas fa-print me-1"></i>Print
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="stats-number text-warning" id="pendingOrders">0</div>
+                            <div class="stats-label">Pending Orders</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="stats-number text-info" id="processingOrders">0</div>
+                            <div class="stats-label">Processing</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="stats-number text-primary" id="shippedOrders">0</div>
+                            <div class="stats-label">Shipped</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="stats-number text-success" id="deliveredOrders">0</div>
+                            <div class="stats-label">Delivered</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-4">
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="fas fa-search"></i>
+                            </span>
+                            <input type="text" class="form-control" id="orderSearch" placeholder="Search by order ID or customer...">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select" id="statusFilter">
+                            <option value="">All Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="processing">Processing</option>
+                            <option value="shipped">Shipped</option>
+                            <option value="delivered">Delivered</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="date" class="form-control" id="dateFilter">
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-outline-secondary w-100" onclick="clearFilters()">
+                            <i class="fas fa-times me-1"></i>Clear
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Customer</th>
+                                        <th>Email</th>
+                                        <th>Date</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminOrdersTable">
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <div>
+                        Showing <span id="showingCount">0</span> of <span id="totalCount">0</span> orders
+                    </div>
+                    <nav>
+                        <ul class="pagination mb-0">
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#" tabindex="-1">Previous</a>
+                            </li>
+                            <li class="page-item active">
+                                <a class="page-link" href="#">1</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">2</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">3</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div class="modal fade" id="orderDetailsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Order Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <ul id="orderStatusMenu"
+        class="dropdown-menu shadow"
+        style="position:fixed;z-index:9999;display:none;min-width:160px;margin:0;padding:4px 0;">
+        <li><a class="dropdown-item text-capitalize" data-status="pending"    href="#">Pending</a></li>
+        <li><a class="dropdown-item text-capitalize" data-status="processing" href="#">Processing</a></li>
+        <li><a class="dropdown-item text-capitalize" data-status="shipped"    href="#">Shipped</a></li>
+        <li><a class="dropdown-item text-capitalize" data-status="delivered"  href="#">Delivered</a></li>
+        <li><a class="dropdown-item text-capitalize" data-status="cancelled"  href="#">Cancelled</a></li>
+    </ul>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="assets/js/products.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script src="assets/js/admin.js?v=6"></script>
+    <script>
+
+    const ADMIN_HEADERS = {
+        'Content-Type':  'application/json',
+    };
+
+    document.addEventListener('DOMContentLoaded', async function () {
+
+        const am = new AdminManager();
+        if (!am.isAdmin) {
+            window.location.href = 'admin-login.html';
+            return;
+        }
+
+
+
+        document.getElementById('orderSearch')?.addEventListener('input',  debounce(loadOrders, 400));
+        document.getElementById('statusFilter')?.addEventListener('change', loadOrders);
+        document.getElementById('dateFilter')?.addEventListener('change',   loadOrders);
+
+        await loadOrders();
+    });
+
+    async function loadOrders() {
+        const search = document.getElementById('orderSearch')?.value.trim()  ?? '';
+        const status = document.getElementById('statusFilter')?.value        ?? '';
+        const date   = document.getElementById('dateFilter')?.value          ?? '';
+
+        const params = new URLSearchParams({ per_page: 100 });
+        if (search) params.set('search', search);
+        if (status) params.set('status', status);
+        if (date)   params.set('date',   date);
+
+        const tbody = document.getElementById('adminOrdersTable');
+        if (tbody) {
+            tbody.innerHTML = '<tr><td colspan="7" class="text-center py-3">'
+                + '<div class="spinner-border spinner-border-sm me-2"></div>Loading…</td></tr>';
+        }
+
+        try {
+            const resp = await fetch(`api/admin/get_orders.php?${params}`, {
+                credentials: 'same-origin',
+                headers: ADMIN_HEADERS,
+            });
+            const data = await resp.json();
+            console.log('[Viora Admin] get_orders:', data);
+
+            if (!data.success) {
+                if (tbody) tbody.innerHTML =
+                    `<tr><td colspan="7" class="text-center text-danger py-3">${data.message}</td></tr>`;
+                return;
+            }
+
+            renderOrdersTable(data.orders);
+
+            const sc = data.status_counts || {};
+            const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+            set('pendingOrders',    sc.pending    ?? 0);
+            set('processingOrders', sc.processing ?? 0);
+            set('shippedOrders',    sc.shipped    ?? 0);
+            set('deliveredOrders',  sc.delivered  ?? 0);
+
+            const showEl  = document.getElementById('showingCount');
+            const totalEl = document.getElementById('totalCount');
+            if (showEl)  showEl.textContent  = data.orders.length;
+            if (totalEl) totalEl.textContent = data.total;
+
+        } catch (err) {
+            console.error('[Viora Admin] get_orders error:', err);
+            if (tbody) tbody.innerHTML =
+                '<tr><td colspan="7" class="text-center text-danger py-3">'
+                + 'Could not load orders — make sure XAMPP is running.</td></tr>';
+        }
+    }
+
+    function renderOrdersTable(orders) {
+        const tbody = document.getElementById('adminOrdersTable');
+        if (!tbody) return;
+
+        const badge = { pending:'warning', processing:'info', shipped:'primary', delivered:'success', cancelled:'danger' };
+
+        if (!orders || orders.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-4">No orders found</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = orders.map(o => `
+            <tr>
+                <td><strong>ORD-${o.id}</strong></td>
+                <td>${o.full_name}</td>
+                <td>${o.email}</td>
+                <td>${new Date(o.order_date).toLocaleDateString('en-GB',
+                        {day:'2-digit', month:'short', year:'numeric'})}</td>
+                <td><strong>$${o.total_amount.toFixed(2)}</strong></td>
+                <td>
+                    <span class="badge bg-${badge[o.status] || 'secondary'} text-capitalize"
+                          id="status-badge-${o.id}">${o.status}</span>
+                </td>
+                <td>
+                    <button class="btn btn-sm btn-outline-primary me-1"
+                            onclick="viewOrderDetails(${o.id})">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-secondary status-menu-btn"
+                            onclick="openStatusMenu(this, ${o.id}, '${o.status}')"
+                            title="Change status">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                </td>
+            </tr>`).join('');
+    }
+
+    async function viewOrderDetails(orderId) {
+        const modalEl   = document.getElementById('orderDetailsModal');
+        const modalBody = modalEl.querySelector('.modal-body');
+        const modalTitle = modalEl.querySelector('.modal-title');
+
+        modalTitle.textContent = `Order ORD-${orderId}`;
+        modalBody.innerHTML    = '<div class="text-center py-3">'
+            + '<div class="spinner-border spinner-border-sm me-2"></div>Loading…</div>';
+        new bootstrap.Modal(modalEl).show();
+
+        try {
+            const resp = await fetch(`api/admin/get_order_details.php?order_id=${orderId}`, {
+                credentials: 'same-origin',
+                headers: ADMIN_HEADERS,
+            });
+            const data = await resp.json();
+
+            if (!data.success) {
+                modalBody.innerHTML = `<div class="alert alert-danger">${data.message}</div>`;
+                return;
+            }
+
+            const o     = data.order;
+            const badge = { pending:'warning', processing:'info', shipped:'primary', delivered:'success', cancelled:'danger' };
+            const statusOptions = ['pending','processing','shipped','delivered','cancelled'];
+
+            const itemsHTML = o.items.map(item => `
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <img src="${item.image}" alt="${item.name}"
+                         style="width:64px;height:64px;object-fit:cover;border-radius:8px;"
+                         onerror="this.src='assets/images/placeholder.jpg'">
+                    <div class="flex-grow-1">
+                        <h6 class="mb-0">${item.name}</h6>
+                        <small class="text-muted">${item.brand}</small>
+                    </div>
+                    <div class="text-end">
+                        <div>$${item.price_at_purchase.toFixed(2)} × ${item.quantity}</div>
+                        <strong>$${item.line_total.toFixed(2)}</strong>
+                    </div>
+                </div>`).join('');
+
+            modalBody.innerHTML = `
+                <div class="row mb-3">
+                    <div class="col-sm-6">
+                        <p class="mb-1"><strong>Name:</strong> ${o.full_name}</p>
+                        <p class="mb-1"><strong>Email:</strong> ${o.email}</p>
+                        <p class="mb-1"><strong>Phone:</strong> ${o.phone}</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <p class="mb-1"><strong>City:</strong> ${o.city}</p>
+                        <p class="mb-1"><strong>Address:</strong> ${o.address}</p>
+                        <p class="mb-1"><strong>Payment:</strong> ${o.payment_method}</p>
+                        <p class="mb-1"><strong>Date:</strong>
+                            ${new Date(o.order_date).toLocaleDateString('en-GB',
+                                {day:'2-digit', month:'short', year:'numeric'})}</p>
+                    </div>
+                </div>
+                <hr>
+                <h6 class="mb-3">Items</h6>
+                ${itemsHTML}
+                <hr>
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                    <div>
+                        <label class="fw-semibold me-2">Update Status:</label>
+                        <select class="form-select form-select-sm d-inline-block" style="width:auto;"
+                                onchange="updateOrderStatus(${o.id}, this.value)">
+                            ${statusOptions.map(s =>
+                                `<option value="${s}"${o.status === s ? ' selected' : ''}>
+                                    ${s.charAt(0).toUpperCase() + s.slice(1)}
+                                </option>`
+                            ).join('')}
+                        </select>
+                    </div>
+                    <table class="text-end" style="min-width:200px;">
+                        <tr>
+                            <td class="text-muted pe-3">Total Paid:</td>
+                            <td class="fs-5"><strong>$${o.total_amount.toFixed(2)}</strong></td>
+                        </tr>
+                    </table>
+                </div>`;
+
+        } catch (err) {
+            console.error('[Viora Admin] order details error:', err);
+            modalBody.innerHTML = '<div class="alert alert-danger">Could not load order details.</div>';
+        }
+    }
+
+    async function updateOrderStatus(orderId, newStatus) {
+        try {
+            const resp = await fetch('api/admin/update_order_status.php', {
+                method: 'POST',
+                headers: ADMIN_HEADERS,
+                credentials: 'same-origin',
+                body: JSON.stringify({ order_id: orderId, status: newStatus }),
+            });
+            const data = await resp.json();
+
+            if (data.success) {
+
+                const badge = { pending:'warning', processing:'info', shipped:'primary', delivered:'success', cancelled:'danger' };
+                const el = document.getElementById(`status-badge-${orderId}`);
+                if (el) {
+                    el.className = `badge bg-${badge[newStatus] || 'secondary'} text-capitalize`;
+                    el.textContent = newStatus;
+                }
+
+                await loadOrders();
+            } else {
+                alert(`Error: ${data.message}`);
+            }
+        } catch (err) {
+            console.error('[Viora Admin] update_order_status error:', err);
+            alert('Could not update order status — make sure XAMPP is running.');
+        }
+    }
+
+    function clearFilters() {
+        document.getElementById('orderSearch').value  = '';
+        document.getElementById('statusFilter').value = '';
+        document.getElementById('dateFilter').value   = '';
+        loadOrders();
+    }
+
+    function exportOrders() {
+        const search = document.getElementById('orderSearch')?.value.trim()  ?? '';
+        const status = document.getElementById('statusFilter')?.value        ?? '';
+        const date   = document.getElementById('dateFilter')?.value          ?? '';
+
+        const params = new URLSearchParams({ per_page: 1000 });
+        if (search) params.set('search', search);
+        if (status) params.set('status', status);
+        if (date)   params.set('date',   date);
+
+        fetch(`api/admin/get_orders.php?${params}`, {
+            credentials: 'same-origin',
+            headers: ADMIN_HEADERS,
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (!data.success) return;
+            let csv = 'Order ID,Customer,Email,City,Date,Total,Payment,Status\n';
+            data.orders.forEach(o => {
+                csv += `ORD-${o.id},"${o.full_name}","${o.email}","${o.city}","${o.order_date}",${o.total_amount},"${o.payment_method}",${o.status}\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url  = URL.createObjectURL(blob);
+            const a    = Object.assign(document.createElement('a'), { href: url,
+                download: `orders_${new Date().toISOString().split('T')[0]}.csv` });
+            a.click();
+            URL.revokeObjectURL(url);
+        })
+        .catch(err => console.error('[Viora Admin] export error:', err));
+    }
+
+    function printOrders() { window.print(); }
+
+    function debounce(fn, ms) {
+        let timer;
+        return function (...args) {
+            clearTimeout(timer);
+            timer = setTimeout(() => fn.apply(this, args), ms);
+        };
+    }
+
+    let   _menuOrderId = null;
+    const _menuEl      = document.getElementById('orderStatusMenu');
+
+    function openStatusMenu(btn, orderId, currentStatus) {
+
+        if (_menuEl.style.display === 'block' && _menuOrderId === orderId) {
+            closeStatusMenu();
+            return;
+        }
+        _menuOrderId = orderId;
+
+        _menuEl.querySelectorAll('.dropdown-item').forEach(item => {
+            item.classList.toggle('active', item.dataset.status === currentStatus);
+        });
+
+        _menuEl.style.visibility = 'hidden';
+        _menuEl.style.display    = 'block';
+        const menuH = _menuEl.offsetHeight;
+        const menuW = _menuEl.offsetWidth;
+        _menuEl.style.visibility = '';
+
+        const rect = btn.getBoundingClientRect();
+        const vw   = window.innerWidth;
+        const vh   = window.innerHeight;
+
+        let top = rect.bottom + 4;
+        if (top + menuH > vh - 8) {
+            top = rect.top - menuH - 4;
+        }
+        top = Math.max(8, top);
+
+        let left = rect.right - menuW;
+        if (left < 8)              left = 8;
+        if (left + menuW > vw - 8) left = vw - menuW - 8;
+
+        _menuEl.style.top  = top  + 'px';
+        _menuEl.style.left = left + 'px';
+    }
+
+    function closeStatusMenu() {
+        _menuEl.style.display = 'none';
+        _menuOrderId = null;
+    }
+
+    _menuEl.addEventListener('click', function (e) {
+        e.preventDefault();
+        const item = e.target.closest('[data-status]');
+        if (!item || _menuOrderId === null) return;
+        const newStatus = item.dataset.status;
+        const orderId   = _menuOrderId;
+        closeStatusMenu();
+        updateOrderStatus(orderId, newStatus);
+    });
+
+    document.addEventListener('click', function (e) {
+        if (_menuEl.style.display === 'none') return;
+        if (!_menuEl.contains(e.target) && !e.target.closest('.status-menu-btn')) {
+            closeStatusMenu();
+        }
+    });
+
+    window.addEventListener('scroll', closeStatusMenu, { passive: true, capture: true });
+    window.addEventListener('resize', closeStatusMenu, { passive: true });
+    </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+# Local database connection and environment
+/config/db.php
+.env
+.env.*
+!.env.example
+*.local.php
+*.pem
+*.key
+*.p12
+*.pfx
+auth.json
+
+# Database exports and backups
+*.sql
+!/database/setup.sql
+*.sql.*
+*.dump
+*.bak
+*.sqlite*
+*.zip
+*.7z
+*.tar.gz
+
+# Ignore new runtime uploads. The two original logo files are tracked.
+/assets/images/admin/*
+!/assets/images/admin/admin_1_6a08c26ae0e5f4.74421060.png
+/assets/images/products/*
+!/assets/images/products/product_6a08cb97d604d6.59005404.png
+/uploads/
+
+# Editors, OS files and temporary output
+.idea/
+.vscode/
+*.iml
+*.swp
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+/logs/
+/tmp/
+/.cache/
+/vendor/
+/node_modules/

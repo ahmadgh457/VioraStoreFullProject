@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Products - Viora</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="admin-dashboard.html">
+                <i class="fas fa-gem text-warning me-2"></i>Viora Admin
+            </a>
+            <div class="navbar-nav ms-auto">
+                <div class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-user me-1"></i>Admin
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="index.html">
+                            <i class="fas fa-store me-2"></i>View Store
+                        </a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#" id="adminLogout">
+                            <i class="fas fa-sign-out-alt me-2"></i>Logout
+                        </a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+
+            <nav class="col-md-3 col-lg-2 d-md-block admin-sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-dashboard.html">
+                                <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="admin-products.html">
+                                <i class="fas fa-box me-2"></i>Products
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-add-product.html">
+                                <i class="fas fa-plus me-2"></i>Add Product
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-orders.html">
+                                <i class="fas fa-shopping-cart me-2"></i>Orders
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-users.html">
+                                <i class="fas fa-users me-2"></i>Users
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-messages.html">
+                                <i class="fas fa-envelope me-2"></i>Messages
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-analytics.html">
+                                <i class="fas fa-chart-bar me-2"></i>Analytics
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-settings.html">
+                                <i class="fas fa-cog me-2"></i>Settings
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2">Products Management</h1>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <div class="btn-group me-2">
+                            <a href="admin-add-product.html" class="btn btn-primary">
+                                <i class="fas fa-plus me-1"></i>Add New Product
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="fas fa-search"></i>
+                            </span>
+                            <input type="text" class="form-control" id="productSearch" placeholder="Search products...">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select" id="categoryFilter">
+                            <option value="">All Categories</option>
+                            <option value="bags">Bags</option>
+                            <option value="watches">Watches</option>
+                            <option value="wallets">Wallets</option>
+                            <option value="sunglasses">Sunglasses</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select" id="stockFilter">
+                            <option value="">All Stock</option>
+                            <option value="in-stock">In Stock</option>
+                            <option value="out-of-stock">Out of Stock</option>
+                            <option value="low-stock">Low Stock</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Image</th>
+                                        <th>Name</th>
+                                        <th>Brand</th>
+                                        <th>Category</th>
+                                        <th>Price</th>
+                                        <th>Stock</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminProductsTable">
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <div>
+                        Showing <span id="showingCount">0</span> of <span id="totalCount">0</span> products
+                    </div>
+                    <nav>
+                        <ul class="pagination mb-0">
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#" tabindex="-1">Previous</a>
+                            </li>
+                            <li class="page-item active">
+                                <a class="page-link" href="#">1</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">2</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">3</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div class="modal fade" id="editProductModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Product</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="assets/js/products.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script src="assets/js/admin.js?v=6"></script>
+    <script>
+
+    const ADMIN_HEADERS_PROD = {};
+
+    let adminProductsAll = [];
+
+    document.addEventListener('DOMContentLoaded', async function () {
+
+        const catSelect = document.getElementById('categoryFilter');
+        if (catSelect) {
+            try {
+                const catResp = await fetch('api/admin/products/get_categories.php');
+                const catData = await catResp.json();
+                if (catData.success && catData.categories.length > 0) {
+                    catSelect.innerHTML = '<option value="">All Categories</option>';
+                    catData.categories.forEach(cat => {
+                        const opt = document.createElement('option');
+                        opt.value = cat.slug;
+                        opt.textContent = cat.name;
+                        catSelect.appendChild(opt);
+                    });
+                    console.log('[Viora Admin] Category filter populated:', catData.categories.length);
+                }
+            } catch (err) {
+                console.warn('[Viora Admin] Could not load categories for filter:', err);
+            }
+        }
+
+        const searchInput    = document.getElementById('productSearch');
+        const categoryFilter = document.getElementById('categoryFilter');
+        const stockFilter    = document.getElementById('stockFilter');
+        if (searchInput)    searchInput.addEventListener('input',  filterProducts);
+        if (categoryFilter) categoryFilter.addEventListener('change', filterProducts);
+        if (stockFilter)    stockFilter.addEventListener('change', filterProducts);
+
+        await loadAdminProducts();
+    });
+
+    async function loadAdminProducts() {
+        const searchInput    = document.getElementById('productSearch');
+        const categoryFilter = document.getElementById('categoryFilter');
+
+        try {
+            const params = new URLSearchParams();
+            if (searchInput    && searchInput.value)    params.set('search',   searchInput.value);
+            if (categoryFilter && categoryFilter.value) params.set('category', categoryFilter.value);
+
+            const resp = await fetch('api/admin/products/get_products.php?' + params.toString(), {
+                headers: ADMIN_HEADERS_PROD,
+                credentials: 'same-origin'
+            });
+            const data = await resp.json();
+            console.log('[Viora Admin] Products loaded from API:', data.count);
+
+            if (data.success && Array.isArray(data.products)) {
+                adminProductsAll = data.products;
+            } else {
+                throw new Error(data.message || 'API error');
+            }
+        } catch (err) {
+            console.warn('[Viora Admin] Products API unavailable — using localStorage fallback.', err);
+            adminProductsAll = productManager.getAllProducts();
+        }
+
+        applyStockFilter();
+    }
+
+    function applyStockFilter() {
+        const stock    = document.getElementById('stockFilter')?.value || '';
+        let filtered   = [...adminProductsAll];
+
+        if (stock === 'in-stock')     filtered = filtered.filter(p => p.stock > 0);
+        if (stock === 'out-of-stock') filtered = filtered.filter(p => p.stock === 0);
+        if (stock === 'low-stock')    filtered = filtered.filter(p => p.stock > 0 && p.stock <= 5);
+
+        displayFilteredProducts(filtered);
+        updateProductCounts(filtered.length, adminProductsAll.length);
+    }
+
+    function filterProducts() {
+        const searchTerm = document.getElementById('productSearch')?.value.toLowerCase() || '';
+        const category   = document.getElementById('categoryFilter')?.value || '';
+        const stock      = document.getElementById('stockFilter')?.value || '';
+
+        let filtered = [...adminProductsAll];
+
+        if (searchTerm) {
+            filtered = filtered.filter(p =>
+                p.name.toLowerCase().includes(searchTerm) ||
+                p.brand.toLowerCase().includes(searchTerm) ||
+                (p.category      || '').toLowerCase().includes(searchTerm) ||
+                (p.category_slug || '').toLowerCase().includes(searchTerm)
+            );
+        }
+
+        if (category) {
+            filtered = filtered.filter(p => (p.category_slug || p.category) === category);
+        }
+
+        if (stock === 'in-stock')     filtered = filtered.filter(p => p.stock > 0);
+        if (stock === 'out-of-stock') filtered = filtered.filter(p => p.stock === 0);
+        if (stock === 'low-stock')    filtered = filtered.filter(p => p.stock > 0 && p.stock <= 5);
+
+        displayFilteredProducts(filtered);
+        updateProductCounts(filtered.length, adminProductsAll.length);
+    }
+
+    function displayFilteredProducts(products) {
+        const container = document.getElementById('adminProductsTable');
+        if (!container) return;
+
+        if (products.length === 0) {
+            container.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-3">No products found</td></tr>';
+            return;
+        }
+
+        container.innerHTML = products.map(p => {
+            const catName  = p.category_name || p.category || p.category_slug || '';
+            const price    = parseFloat(p.price || 0).toFixed(2);
+            const stock    = parseInt(p.stock) || 0;
+            return `
+            <tr>
+                <td><img src="${p.image}" alt="${p.name}" width="50" height="50"
+                         class="rounded" onerror="this.src='assets/images/placeholder.jpg'"></td>
+                <td>${p.name}</td>
+                <td>${p.brand}</td>
+                <td>${catName}</td>
+                <td>$${price}</td>
+                <td>${stock}</td>
+                <td>
+                    <span class="badge bg-${stock > 0 ? 'success' : 'danger'}">
+                        ${stock > 0 ? 'In Stock' : 'Out of Stock'}
+                    </span>
+                </td>
+                <td>
+                    <button class="btn btn-sm btn-outline-primary me-1" onclick="editProduct(${p.id})">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger" onclick="deleteProduct(${p.id})">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </td>
+            </tr>`;
+        }).join('');
+    }
+
+    function updateProductCounts(showing, total) {
+        const showingEl = document.getElementById('showingCount');
+        const totalEl   = document.getElementById('totalCount');
+        if (showingEl) showingEl.textContent = showing;
+        if (totalEl)   totalEl.textContent   = (total != null ? total : showing);
+    }
+
+    function deleteProduct(productId) {
+        if (!confirm('Are you sure you want to delete this product?\n\nNote: products with existing orders cannot be deleted.')) return;
+
+        fetch('api/admin/products/delete_product.php', {
+            method: 'POST',
+            headers: { ...ADMIN_HEADERS_PROD, 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify({ id: productId })
+        })
+        .then(r => r.json())
+        .then(data => {
+            console.log('[Viora Admin] Delete product response:', data);
+            if (data.success) {
+                adminProductsAll = adminProductsAll.filter(p => p.id !== productId);
+                filterProducts();
+                if (typeof cartManager !== 'undefined' && cartManager.showToast) {
+                    cartManager.showToast('Product deleted successfully', 'success');
+                } else {
+                    alert('Product deleted successfully');
+                }
+            } else {
+                alert('Error: ' + (data.message || 'Failed to delete product'));
+            }
+        })
+        .catch(err => {
+            console.error('[Viora Admin] Delete product error:', err);
+            alert('Could not connect to server — make sure XAMPP is running.');
+        });
+    }
+    </script>
+</body>
+</html>

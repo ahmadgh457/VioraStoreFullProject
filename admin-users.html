@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users - Viora Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="admin-dashboard.html">
+                <i class="fas fa-gem text-warning me-2"></i>Viora Admin
+            </a>
+            <div class="navbar-nav ms-auto">
+                <div class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-user me-1"></i>Admin
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="index.html">
+                            <i class="fas fa-store me-2"></i>View Store
+                        </a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#" id="adminLogout">
+                            <i class="fas fa-sign-out-alt me-2"></i>Logout
+                        </a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+
+            <nav class="col-md-3 col-lg-2 d-md-block admin-sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-dashboard.html">
+                                <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-products.html">
+                                <i class="fas fa-box me-2"></i>Products
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-add-product.html">
+                                <i class="fas fa-plus me-2"></i>Add Product
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-orders.html">
+                                <i class="fas fa-shopping-cart me-2"></i>Orders
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="admin-users.html">
+                                <i class="fas fa-users me-2"></i>Users
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-messages.html">
+                                <i class="fas fa-envelope me-2"></i>Messages
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-analytics.html">
+                                <i class="fas fa-chart-bar me-2"></i>Analytics
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-settings.html">
+                                <i class="fas fa-cog me-2"></i>Settings
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2">Users Management</h1>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <div class="btn-group me-2">
+                            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="exportUsers()">
+                                <i class="fas fa-download me-1"></i>Export
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h5 class="card-title text-primary">Total Users</h5>
+                                <h2 class="mb-0" id="totalUsers">0</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h5 class="card-title text-success">Active Users</h5>
+                                <h2 class="mb-0" id="activeUsers">0</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h5 class="card-title text-warning">New This Month</h5>
+                                <h2 class="mb-0" id="newUsers">0</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h5 class="card-title text-danger">Inactive</h5>
+                                <h2 class="mb-0" id="inactiveUsers">0</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-search"></i></span>
+                            <input type="text" class="form-control" id="userSearch" placeholder="Search users...">
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <select class="form-select" id="roleFilter">
+                            <option value="">All Roles</option>
+                            <option value="customer">Customer</option>
+                            <option value="admin">Admin</option>
+                            <option value="moderator">Moderator</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <select class="form-select" id="statusFilter">
+                            <option value="">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                            <option value="suspended">Suspended</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button type="button" class="btn btn-primary" onclick="applyFilters()">
+                            <i class="fas fa-filter me-1"></i>Apply Filters
+                        </button>
+                    </div>
+                    <div class="col-md-2">
+                        <button type="button" class="btn btn-outline-secondary" onclick="resetFilters()">
+                            <i class="fas fa-undo me-1"></i>Reset
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>
+                                            <input type="checkbox" id="selectAll" onchange="toggleSelectAll()">
+                                        </th>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Role</th>
+                                        <th>Status</th>
+                                        <th>Join Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usersTable">
+
+                                    <tr>
+                                        <td colspan="8" class="text-center py-5">
+                                            <i class="fas fa-users fa-3x text-muted mb-3"></i>
+                                            <h5 class="text-muted">No users yet</h5>
+                                            <p class="text-muted">Registered users will appear here once signup/login is connected to the backend</p>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <nav aria-label="Users pagination">
+                    <ul class="pagination justify-content-center" id="usersPagination">
+
+                    </ul>
+                </nav>
+            </main>
+        </div>
+    </div>
+
+    <div class="modal fade" id="userDetailsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">User Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="userDetailsContent">
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" onclick="editUser()">Edit User</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="editUserModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit User</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editUserForm">
+                        <input type="hidden" id="editUserId">
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="editUserName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" id="editUserEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Role</label>
+                            <select class="form-select" id="editUserRole" required>
+                                <option value="customer">Customer</option>
+                                <option value="admin">Admin</option>
+                                <option value="moderator">Moderator</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Status</label>
+                            <select class="form-select" id="editUserStatus" required>
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                                <option value="suspended">Suspended</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="saveUser()">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="assets/js/products.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script src="assets/js/admin.js?v=6"></script>
+    <script>
+
+    const ADMIN_HDRS_USERS = {
+        'Content-Type':  'application/json',
+    };
+
+    let adminUsersAll = [];
+
+    document.addEventListener('DOMContentLoaded', async function () {
+
+        if (typeof adminManager !== 'undefined' && !adminManager.isAdmin) {
+            window.location.href = 'admin-login.html';
+            return;
+        }
+
+        const searchInput  = document.getElementById('userSearch');
+        const roleFilter   = document.getElementById('roleFilter');
+        const statusFilter = document.getElementById('statusFilter');
+        if (searchInput)  searchInput.addEventListener('input', applyFilters);
+        if (roleFilter)   roleFilter.addEventListener('change', applyFilters);
+        if (statusFilter) statusFilter.addEventListener('change', applyFilters);
+
+        await loadAdminUsers();
+    });
+
+    async function loadAdminUsers() {
+        try {
+            const resp = await fetch('api/admin/users/get_users.php', {
+                headers: ADMIN_HDRS_USERS,
+                credentials: 'same-origin',
+            });
+            const data = await resp.json();
+            console.log('[Viora Admin] Users loaded from MySQL:', data.count, data);
+
+            if (data.success && Array.isArray(data.users)) {
+                adminUsersAll = data.users;
+                displayAdminUsers();
+                updateUserStats(data.stats);
+            } else {
+                console.error('[Viora Admin] Users API error:', data.message);
+                showUsersError(data.message || 'Failed to load users from database.');
+            }
+        } catch (err) {
+            console.error('[Viora Admin] Users API unavailable:', err);
+            showUsersError('Could not reach the server — make sure XAMPP is running.');
+        }
+    }
+
+    function showUsersError(msg) {
+        const container = document.getElementById('usersTable');
+        if (container) {
+            container.innerHTML = `<tr><td colspan="8" class="text-center text-danger py-4">
+                <i class="fas fa-exclamation-triangle me-2"></i>${msg}</td></tr>`;
+        }
+    }
+
+    function displayAdminUsers() {
+        const container = document.getElementById('usersTable');
+        if (!container) return;
+
+        if (adminUsersAll.length === 0) {
+            container.innerHTML = `<tr><td colspan="8" class="text-center py-5">
+                <i class="fas fa-users fa-3x text-muted mb-3 d-block"></i>
+                <span class="text-muted">No users found in the database.</span></td></tr>`;
+            return;
+        }
+
+        container.innerHTML = adminUsersAll.map(u => `
+            <tr>
+                <td><input type="checkbox" class="form-check-input user-checkbox" value="${u.id}"></td>
+                <td>${u.id}</td>
+                <td>${escHtml(u.name)}</td>
+                <td>${escHtml(u.email)}</td>
+                <td><span class="badge bg-${getRoleBadgeColor(u.role)}">${escHtml(u.role)}</span></td>
+                <td><span class="badge bg-${getStatusBadgeColor(u.status)}">${escHtml(u.status)}</span></td>
+                <td>${formatDate(u.created_at)}</td>
+                <td>
+                    <div class="btn-group btn-group-sm">
+                        <button class="btn btn-outline-primary"   onclick="viewUser(${u.id})"      title="View">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="btn btn-outline-secondary" onclick="editUserModal(${u.id})" title="Edit">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-outline-danger"    onclick="deleteUser(${u.id})"    title="Delete">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </td>
+            </tr>`).join('');
+    }
+
+    function updateUserStats(stats) {
+
+        if (!stats) {
+            const now = new Date();
+            const ym  = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2,'0')}`;
+            stats = {
+                total:    adminUsersAll.length,
+                active:   adminUsersAll.filter(u => u.status === 'active').length,
+                inactive: adminUsersAll.filter(u => u.status === 'inactive').length,
+                new:      adminUsersAll.filter(u => (u.created_at || '').startsWith(ym)).length,
+            };
+        }
+        setEl('totalUsers',    stats.total);
+        setEl('activeUsers',   stats.active);
+        setEl('newUsers',      stats.new);
+        setEl('inactiveUsers', stats.inactive);
+    }
+
+    function viewUser(userId) {
+        const u = adminUsersAll.find(u => u.id === userId);
+        if (!u) return;
+
+        document.getElementById('userDetailsContent').innerHTML = `
+            <div class="row">
+                <div class="col-md-4 text-center">
+                    <img src="https://picsum.photos/seed/user-${u.id}/150/150.jpg"
+                         alt="${escHtml(u.name)}" class="rounded-circle mb-3"
+                         style="width:150px;height:150px;object-fit:cover;">
+                    <h5>${escHtml(u.name)}</h5>
+                    <p class="text-muted">${escHtml(u.role)}</p>
+                </div>
+                <div class="col-md-8">
+                    <table class="table table-borderless">
+                        <tr><td><strong>Email:</strong></td><td>${escHtml(u.email)}</td></tr>
+                        <tr><td><strong>Phone:</strong></td><td>${escHtml(u.phone || 'N/A')}</td></tr>
+                        <tr><td><strong>Status:</strong></td>
+                            <td><span class="badge bg-${getStatusBadgeColor(u.status)}">${escHtml(u.status)}</span></td></tr>
+                        <tr><td><strong>Join Date:</strong></td><td>${formatDate(u.created_at)}</td></tr>
+                    </table>
+                </div>
+            </div>`;
+
+        new bootstrap.Modal(document.getElementById('userDetailsModal')).show();
+    }
+
+    function editUserModal(userId) {
+        const u = adminUsersAll.find(u => u.id === userId);
+        if (!u) return;
+
+        document.getElementById('editUserId').value     = u.id;
+        document.getElementById('editUserName').value   = u.name;
+        document.getElementById('editUserEmail').value  = u.email;
+        document.getElementById('editUserRole').value   = u.role   || 'customer';
+        document.getElementById('editUserStatus').value = u.status || 'active';
+
+        new bootstrap.Modal(document.getElementById('editUserModal')).show();
+    }
+
+    function saveUser() {
+        const id     = parseInt(document.getElementById('editUserId').value);
+        const name   = document.getElementById('editUserName').value.trim();
+        const email  = document.getElementById('editUserEmail').value.trim();
+        const role   = document.getElementById('editUserRole').value;
+        const status = document.getElementById('editUserStatus').value;
+
+        if (!name || name.length < 2) { alert('Name is required (min 2 characters)'); return; }
+        if (!email)                   { alert('Email is required'); return; }
+
+        fetch('api/admin/users/update_user.php', {
+            method: 'POST',
+            headers: ADMIN_HDRS_USERS,
+            credentials: 'same-origin',
+            body: JSON.stringify({ id, name, email, role, status }),
+        })
+        .then(r => r.json())
+        .then(data => {
+            console.log('[Viora Admin] Update user response:', data);
+            if (data.success) {
+                bootstrap.Modal.getInstance(document.getElementById('editUserModal')).hide();
+                if (typeof cartManager !== 'undefined') cartManager.showToast('User updated successfully', 'success');
+
+                const idx = adminUsersAll.findIndex(u => u.id === id);
+                if (idx !== -1) {
+                    adminUsersAll[idx] = { ...adminUsersAll[idx], name, email, role, status,
+                                           fullName: name, createdAt: adminUsersAll[idx].created_at };
+                }
+                displayAdminUsers();
+                updateUserStats();
+                loadAdminUsers();
+            } else {
+                alert('Error: ' + (data.message || 'Failed to update user'));
+            }
+        })
+        .catch(err => {
+            console.error('[Viora Admin] Update user error:', err);
+            alert('Could not connect to server — make sure XAMPP is running.');
+        });
+    }
+
+    function deleteUser(userId) {
+        if (!confirm('Are you sure you want to delete this user?\n\nNote: users with existing orders cannot be deleted.')) return;
+
+        fetch('api/admin/users/delete_user.php', {
+            method: 'POST',
+            headers: ADMIN_HDRS_USERS,
+            credentials: 'same-origin',
+            body: JSON.stringify({ id: userId }),
+        })
+        .then(r => r.json())
+        .then(data => {
+            console.log('[Viora Admin] Delete user response:', data);
+            if (data.success) {
+                adminUsersAll = adminUsersAll.filter(u => u.id !== userId);
+                displayAdminUsers();
+                updateUserStats();
+                if (typeof cartManager !== 'undefined') cartManager.showToast('User deleted successfully', 'success');
+            } else {
+                alert('Error: ' + (data.message || 'Failed to delete user'));
+            }
+        })
+        .catch(err => {
+            console.error('[Viora Admin] Delete user error:', err);
+            alert('Could not connect to server — make sure XAMPP is running.');
+        });
+    }
+
+    function applyFilters() {
+        const search = (document.getElementById('userSearch')?.value   || '').toLowerCase();
+        const role   =  document.getElementById('roleFilter')?.value   || '';
+        const status =  document.getElementById('statusFilter')?.value || '';
+
+        let filtered = adminUsersAll.filter(u => {
+            const matchSearch = !search ||
+                u.name.toLowerCase().includes(search) ||
+                u.email.toLowerCase().includes(search);
+            const matchRole   = !role   || u.role   === role;
+            const matchStatus = !status || u.status === status;
+            return matchSearch && matchRole && matchStatus;
+        });
+
+        const container = document.getElementById('usersTable');
+        if (!container) return;
+
+        if (filtered.length === 0) {
+            container.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-3">No users match the selected filters</td></tr>';
+            return;
+        }
+
+        container.innerHTML = filtered.map(u => `
+            <tr>
+                <td><input type="checkbox" class="form-check-input user-checkbox" value="${u.id}"></td>
+                <td>${u.id}</td>
+                <td>${escHtml(u.name)}</td>
+                <td>${escHtml(u.email)}</td>
+                <td><span class="badge bg-${getRoleBadgeColor(u.role)}">${escHtml(u.role)}</span></td>
+                <td><span class="badge bg-${getStatusBadgeColor(u.status)}">${escHtml(u.status)}</span></td>
+                <td>${formatDate(u.created_at)}</td>
+                <td>
+                    <div class="btn-group btn-group-sm">
+                        <button class="btn btn-outline-primary"   onclick="viewUser(${u.id})"      title="View"><i class="fas fa-eye"></i></button>
+                        <button class="btn btn-outline-secondary" onclick="editUserModal(${u.id})" title="Edit"><i class="fas fa-edit"></i></button>
+                        <button class="btn btn-outline-danger"    onclick="deleteUser(${u.id})"    title="Delete"><i class="fas fa-trash"></i></button>
+                    </div>
+                </td>
+            </tr>`).join('');
+    }
+
+    function resetFilters() {
+        const s = document.getElementById('userSearch');
+        const r = document.getElementById('roleFilter');
+        const f = document.getElementById('statusFilter');
+        if (s) s.value = '';
+        if (r) r.value = '';
+        if (f) f.value = '';
+        displayAdminUsers();
+    }
+
+    function exportUsers() {
+        if (adminUsersAll.length === 0) { alert('No users to export.'); return; }
+        const csv = 'ID,Name,Email,Role,Status,Join Date\n' +
+            adminUsersAll.map(u =>
+                `${u.id},"${u.name.replace(/"/g,'""')}",${u.email},${u.role},${u.status},${u.created_at}`
+            ).join('\n');
+
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const url  = URL.createObjectURL(blob);
+        const a    = document.createElement('a');
+        a.href = url; a.download = 'viora_users.csv'; a.click();
+        URL.revokeObjectURL(url);
+        if (typeof cartManager !== 'undefined') cartManager.showToast('Users exported', 'success');
+    }
+
+    function setEl(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+    }
+    function escHtml(str) {
+        return String(str ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+    </script>
+</body>
+</html>
